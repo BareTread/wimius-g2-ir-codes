@@ -1,0 +1,570 @@
+{
+ "0x08F7": {
+  "slug": "wimius-g2",
+  "title": "stock remote (NEC 0x08)",
+  "flipper_file": "WiMiUS_G2.ir",
+  "lirc_name": "WiMiUS_G2",
+  "irplus_file": "WiMiUS_G2.irplus",
+  "irplus_model": "G2",
+  "keys": {
+   "0x74": {
+    "name": "Power",
+    "function": "Power on/off (also wakes from standby)",
+    "status": "verified"
+   },
+   "0x66": {
+    "name": "Home",
+    "function": "Home screen",
+    "status": "verified"
+   },
+   "0x67": {
+    "name": "Up",
+    "status": "verified"
+   },
+   "0x6C": {
+    "name": "Down",
+    "status": "verified"
+   },
+   "0x69": {
+    "name": "Left",
+    "status": "verified"
+   },
+   "0x6A": {
+    "name": "Right",
+    "status": "verified"
+   },
+   "0x1C": {
+    "name": "OK",
+    "flipper": "Ok",
+    "status": "verified"
+   },
+   "0x9E": {
+    "name": "Back",
+    "status": "verified"
+   },
+   "0x73": {
+    "name": "Vol+",
+    "flipper": "Vol_up",
+    "status": "verified"
+   },
+   "0x72": {
+    "name": "Vol-",
+    "flipper": "Vol_dn",
+    "status": "verified"
+   },
+   "0xF9": {
+    "name": "Settings",
+    "function": "Google TV quick-settings panel",
+    "status": "verified"
+   },
+   "0x3B": {
+    "name": "Mute",
+    "function": "Mute / unmute (not on the physical remote)",
+    "status": "verified"
+   },
+   "0xBB": {
+    "name": "Netflix",
+    "function": "Launches Netflix (also wakes from standby)",
+    "status": "verified"
+   },
+   "0x3D": {
+    "name": "YouTube",
+    "function": "Launches YouTube (also wakes from standby)",
+    "status": "verified"
+   },
+   "0x3E": {
+    "name": "Prime Video",
+    "flipper": "Prime_Video",
+    "function": "Launches Prime Video",
+    "status": "verified"
+   },
+   "0x3F": {
+    "name": "Input",
+    "flipper": "Source",
+    "function": "Input selector (HDMI)",
+    "status": "verified"
+   },
+   "0x179": {
+    "name": "Live TV",
+    "flipper": "Live_TV",
+    "function": "Live TV button (Google TV can reassign it to an app)",
+    "status": "verified"
+   },
+   "0x40": {
+    "name": "App 2",
+    "flipper": "App_2",
+    "function": "Google TV assignable app button (not on the physical remote)",
+    "status": "verified"
+   },
+   "0x41": {
+    "name": "Focus 2",
+    "flipper": "Focus_2",
+    "function": "Autofocus, second code (not on the physical remote)",
+    "status": "verified"
+   },
+   "0x42": {
+    "name": "Profiles",
+    "function": "Google TV profile switcher (not on the physical remote)",
+    "status": "verified"
+   },
+   "0x43": {
+    "name": "App 3",
+    "flipper": "App_3",
+    "function": "Google TV assignable app button (not on the physical remote; opens the app picker when unassigned)",
+    "status": "verified"
+   },
+   "0x44": {
+    "name": "F10",
+    "function": "Accepted, no visible action",
+    "status": "no visible action"
+   },
+   "0x57": {
+    "name": "F11",
+    "function": "Accepted, no visible action",
+    "status": "no visible action"
+   },
+   "0x58": {
+    "name": "Pair remote",
+    "flipper": "Pair_remote",
+    "function": "Opens Bluetooth remote pairing (not on the physical remote)",
+    "status": "verified"
+   },
+   "0xB7": {
+    "name": "Focus",
+    "function": "Autofocus (top-right button on the remote; captured from the real remote as scancode 0x08F720)",
+    "status": "verified"
+   },
+   "0xB8": {
+    "name": "Projector",
+    "function": "Projector settings menu: focus, keystone, picture (not on the physical remote)",
+    "status": "verified"
+   }
+  },
+  "layout": [
+   [
+    [
+     "Power",
+     6
+    ],
+    [
+     "Focus",
+     6
+    ]
+   ],
+   [
+    [
+     "YouTube",
+     8
+    ],
+    [
+     "Vol+",
+     4
+    ]
+   ],
+   [
+    [
+     "Netflix",
+     8
+    ],
+    [
+     "Mute",
+     4
+    ]
+   ],
+   [
+    [
+     "Prime Video",
+     8
+    ],
+    [
+     "Vol-",
+     4
+    ]
+   ],
+   [
+    [
+     "Input",
+     6
+    ],
+    [
+     "Settings",
+     6
+    ]
+   ],
+   [
+    [
+     "Up",
+     12
+    ]
+   ],
+   [
+    [
+     "Left",
+     4
+    ],
+    [
+     "OK",
+     4
+    ],
+    [
+     "Right",
+     4
+    ]
+   ],
+   [
+    [
+     "Down",
+     12
+    ]
+   ],
+   [
+    [
+     "Back",
+     6
+    ],
+    [
+     "Home",
+     6
+    ]
+   ],
+   [
+    [
+     "Live TV",
+     12
+    ]
+   ],
+   [
+    [
+     "Projector",
+     4
+    ],
+    [
+     "Focus 2",
+     4
+    ],
+    [
+     "Pair remote",
+     4
+    ]
+   ],
+   [
+    [
+     "Profiles",
+     4
+    ],
+    [
+     "App 2",
+     4
+    ],
+    [
+     "App 3",
+     4
+    ]
+   ]
+  ],
+  "irplus_style": {
+   "Power": {
+    "label": "&#61457;",
+    "bg": "FFC62828",
+    "size": "22.0"
+   },
+   "Focus": {
+    "label": "&#61531; Focus",
+    "bg": "FF37474F"
+   },
+   "YouTube": {
+    "label": "&#61802; YouTube",
+    "bg": "FFFFFFFF",
+    "fg": "FFE53935"
+   },
+   "Netflix": {
+    "label": "NETFLIX",
+    "bg": "FFFFFFFF",
+    "fg": "FFE50914",
+    "size": "18.0"
+   },
+   "Prime Video": {
+    "label": "prime video",
+    "bg": "FFFFFFFF",
+    "fg": "FF1A98FF"
+   },
+   "Vol+": {
+    "label": "&#61480; +",
+    "bg": "FF37474F"
+   },
+   "Vol-": {
+    "label": "&#61479; &#8211;",
+    "bg": "FF37474F"
+   },
+   "Mute": {
+    "label": "&#61478; Mute",
+    "bg": "FF37474F"
+   },
+   "Input": {
+    "label": "&#61584; Input"
+   },
+   "Settings": {
+    "label": "&#61459;",
+    "size": "20.0"
+   },
+   "Up": {
+    "label": "&#61559;",
+    "bg": "FF1F2328"
+   },
+   "Down": {
+    "label": "&#61560;",
+    "bg": "FF1F2328"
+   },
+   "Left": {
+    "label": "&#61523;",
+    "bg": "FF1F2328"
+   },
+   "Right": {
+    "label": "&#61524;",
+    "bg": "FF1F2328"
+   },
+   "OK": {
+    "label": "OK",
+    "bg": "FF546E7A",
+    "size": "18.0"
+   },
+   "Back": {
+    "label": "&#61536;"
+   },
+   "Home": {
+    "label": "&#61461;"
+   },
+   "Live TV": {
+    "label": "Live TV",
+    "bg": "FFDDE7F0",
+    "fg": "FF1F2328",
+    "size": "18.0"
+   },
+   "Projector": {
+    "label": "Projector",
+    "size": "13.0",
+    "bg": "FF263238"
+   },
+   "Focus 2": {
+    "label": "Focus 2",
+    "size": "13.0",
+    "bg": "FF263238"
+   },
+   "Pair remote": {
+    "label": "Pair remote",
+    "size": "13.0",
+    "bg": "FF263238"
+   },
+   "Profiles": {
+    "label": "Profiles",
+    "size": "13.0",
+    "bg": "FF263238"
+   },
+   "App 2": {
+    "label": "App 2",
+    "size": "13.0",
+    "bg": "FF263238"
+   },
+   "App 3": {
+    "label": "App 3",
+    "size": "13.0",
+    "bg": "FF263238"
+   }
+  }
+ },
+ "0x8877": {
+  "slug": "mediatek-androidtv-8877",
+  "title": "generic MediaTek Android TV remote (NEC 0x88), also accepted",
+  "flipper_file": "WiMiUS_G2_MediaTek_AndroidTV_88.ir",
+  "lirc_name": "WiMiUS_G2_MTK_AndroidTV",
+  "irplus_file": "WiMiUS_G2_MediaTek_AndroidTV.irplus",
+  "irplus_model": "G2 (generic MediaTek remote)",
+  "keys": {
+   "0x74": {
+    "name": "Power",
+    "status": "untested",
+    "function": "Not sent (would switch it off); it is in the standby wake table, so it should power on"
+   },
+   "0x4F": {
+    "status": "no visible action",
+    "function": "Accepted by the receiver, no visible action"
+   },
+   "0x2": {
+    "status": "no visible action",
+    "function": "Accepted by the receiver, no visible action"
+   },
+   "0x3": {
+    "status": "no visible action",
+    "function": "Accepted by the receiver, no visible action"
+   },
+   "0x4": {
+    "status": "no visible action",
+    "function": "Accepted by the receiver, no visible action"
+   },
+   "0x5": {
+    "status": "no visible action",
+    "function": "Accepted by the receiver, no visible action"
+   },
+   "0x6": {
+    "status": "no visible action",
+    "function": "Accepted by the receiver, no visible action"
+   },
+   "0x7": {
+    "status": "no visible action",
+    "function": "Accepted by the receiver, no visible action"
+   },
+   "0x8": {
+    "status": "no visible action",
+    "function": "Accepted by the receiver, no visible action"
+   },
+   "0x9": {
+    "status": "no visible action",
+    "function": "Accepted by the receiver, no visible action"
+   },
+   "0xA": {
+    "status": "no visible action",
+    "function": "Accepted by the receiver, no visible action"
+   },
+   "0x172": {
+    "status": "no visible action",
+    "function": "Accepted by the receiver, no visible action"
+   },
+   "0xB": {
+    "status": "no visible action",
+    "function": "Accepted by the receiver, no visible action"
+   },
+   "0x166": {
+    "status": "no visible action",
+    "function": "Accepted by the receiver, no visible action"
+   },
+   "0x18E": {
+    "status": "no visible action",
+    "function": "Accepted by the receiver, no visible action"
+   },
+   "0x18F": {
+    "status": "no visible action",
+    "function": "Accepted by the receiver, no visible action"
+   },
+   "0x190": {
+    "status": "no visible action",
+    "function": "Accepted by the receiver, no visible action"
+   },
+   "0x191": {
+    "status": "no visible action",
+    "function": "Accepted by the receiver, no visible action"
+   },
+   "0xF9": {
+    "name": "Settings",
+    "status": "verified",
+    "function": "Google TV quick-settings panel"
+   },
+   "0x1D6": {
+    "status": "no visible action",
+    "function": "Accepted by the receiver, no visible action"
+   },
+   "0x247": {
+    "status": "no visible action",
+    "function": "Accepted by the receiver, no visible action"
+   },
+   "0xD9": {
+    "status": "no visible action",
+    "function": "Accepted by the receiver, no visible action"
+   },
+   "0x67": {
+    "name": "Up",
+    "status": "verified",
+    "function": ""
+   },
+   "0x69": {
+    "name": "Left",
+    "status": "verified",
+    "function": ""
+   },
+   "0x1C": {
+    "name": "OK",
+    "status": "verified",
+    "function": "",
+    "flipper": "Ok"
+   },
+   "0x6A": {
+    "name": "Right",
+    "status": "verified",
+    "function": ""
+   },
+   "0x6C": {
+    "name": "Down",
+    "status": "verified",
+    "function": ""
+   },
+   "0x9E": {
+    "name": "Back",
+    "status": "verified",
+    "function": ""
+   },
+   "0x66": {
+    "name": "Home",
+    "status": "verified",
+    "function": "Home screen"
+   },
+   "0x8A": {
+    "status": "no visible action",
+    "function": "Accepted by the receiver, no visible action"
+   },
+   "0x73": {
+    "name": "Vol+",
+    "status": "verified",
+    "function": "",
+    "flipper": "Vol_up"
+   },
+   "0x72": {
+    "name": "Vol-",
+    "status": "verified",
+    "function": "",
+    "flipper": "Vol_dn"
+   },
+   "0x71": {
+    "name": "Mute",
+    "status": "verified",
+    "function": "Mute / unmute"
+   },
+   "0x192": {
+    "status": "no visible action",
+    "function": "Accepted by the receiver, no visible action"
+   },
+   "0x193": {
+    "status": "no visible action",
+    "function": "Accepted by the receiver, no visible action"
+   },
+   "0xBB": {
+    "name": "Netflix",
+    "status": "verified",
+    "function": "Launches Netflix"
+   },
+   "0xBE": {
+    "name": "App",
+    "status": "verified",
+    "function": "Google TV assignable app button"
+   },
+   "0xC1": {
+    "status": "no visible action",
+    "function": "Accepted by the receiver, no visible action"
+   },
+   "0xC2": {
+    "status": "no visible action",
+    "function": "Accepted by the receiver, no visible action"
+   },
+   "0x16C": {
+    "status": "no visible action",
+    "function": "Accepted by the receiver, no visible action"
+   },
+   "0x1D9": {
+    "status": "no visible action",
+    "function": "Accepted by the receiver, no visible action"
+   },
+   "0x1DA": {
+    "status": "no visible action",
+    "function": "Accepted by the receiver, no visible action"
+   }
+  }
+ }
+}

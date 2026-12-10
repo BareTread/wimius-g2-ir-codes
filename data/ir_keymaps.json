@@ -1,0 +1,1065 @@
+{
+ "source": "ir_customize_NEC_G2.dtbo",
+ "keymaps": [
+  {
+   "node": "ir_keymap0",
+   "keymap_name": "mtk-tv",
+   "protocol": "NEC",
+   "customercode": "0x08F7",
+   "keys": [
+    {
+     "linux_keycode": "0x74",
+     "ir_command": "0x0A"
+    },
+    {
+     "linux_keycode": "0x66",
+     "ir_command": "0x0C"
+    },
+    {
+     "linux_keycode": "0x67",
+     "ir_command": "0x00"
+    },
+    {
+     "linux_keycode": "0x6C",
+     "ir_command": "0x01"
+    },
+    {
+     "linux_keycode": "0x69",
+     "ir_command": "0x03"
+    },
+    {
+     "linux_keycode": "0x6A",
+     "ir_command": "0x02"
+    },
+    {
+     "linux_keycode": "0x72",
+     "ir_command": "0x5D"
+    },
+    {
+     "linux_keycode": "0x73",
+     "ir_command": "0x58"
+    },
+    {
+     "linux_keycode": "0x9E",
+     "ir_command": "0x1C"
+    },
+    {
+     "linux_keycode": "0x1C",
+     "ir_command": "0x1F"
+    },
+    {
+     "linux_keycode": "0xF9",
+     "ir_command": "0x61"
+    },
+    {
+     "linux_keycode": "0x179",
+     "ir_command": "0x70"
+    },
+    {
+     "linux_keycode": "0x3B",
+     "ir_command": "0x0D"
+    },
+    {
+     "linux_keycode": "0xBB",
+     "ir_command": "0x4E"
+    },
+    {
+     "linux_keycode": "0x3D",
+     "ir_command": "0x4D"
+    },
+    {
+     "linux_keycode": "0x3E",
+     "ir_command": "0x2E"
+    },
+    {
+     "linux_keycode": "0x3F",
+     "ir_command": "0x08"
+    },
+    {
+     "linux_keycode": "0x40",
+     "ir_command": "0x21"
+    },
+    {
+     "linux_keycode": "0x41",
+     "ir_command": "0x06"
+    },
+    {
+     "linux_keycode": "0x42",
+     "ir_command": "0x59"
+    },
+    {
+     "linux_keycode": "0x43",
+     "ir_command": "0x1E"
+    },
+    {
+     "linux_keycode": "0x44",
+     "ir_command": "0x42"
+    },
+    {
+     "linux_keycode": "0x57",
+     "ir_command": "0x43"
+    },
+    {
+     "linux_keycode": "0x58",
+     "ir_command": "0x74"
+    },
+    {
+     "linux_keycode": "0xB7",
+     "ir_command": "0x20"
+    },
+    {
+     "linux_keycode": "0xB8",
+     "ir_command": "0x38"
+    }
+   ]
+  },
+  {
+   "node": "ir_keymap1",
+   "keymap_name": "Android_TV",
+   "protocol": "NEC",
+   "customercode": "0x8877",
+   "keys": [
+    {
+     "linux_keycode": "0x74",
+     "ir_command": "0x21"
+    },
+    {
+     "linux_keycode": "0x4F",
+     "ir_command": "0x60"
+    },
+    {
+     "linux_keycode": "0x2",
+     "ir_command": "0x01"
+    },
+    {
+     "linux_keycode": "0x3",
+     "ir_command": "0x02"
+    },
+    {
+     "linux_keycode": "0x4",
+     "ir_command": "0x03"
+    },
+    {
+     "linux_keycode": "0x5",
+     "ir_command": "0x04"
+    },
+    {
+     "linux_keycode": "0x6",
+     "ir_command": "0x05"
+    },
+    {
+     "linux_keycode": "0x7",
+     "ir_command": "0x06"
+    },
+    {
+     "linux_keycode": "0x8",
+     "ir_command": "0x07"
+    },
+    {
+     "linux_keycode": "0x9",
+     "ir_command": "0x08"
+    },
+    {
+     "linux_keycode": "0xA",
+     "ir_command": "0x09"
+    },
+    {
+     "linux_keycode": "0x172",
+     "ir_command": "0x58"
+    },
+    {
+     "linux_keycode": "0xB",
+     "ir_command": "0x0A"
+    },
+    {
+     "linux_keycode": "0x166",
+     "ir_command": "0x29"
+    },
+    {
+     "linux_keycode": "0x18E",
+     "ir_command": "0x4B"
+    },
+    {
+     "linux_keycode": "0x18F",
+     "ir_command": "0x4A"
+    },
+    {
+     "linux_keycode": "0x190",
+     "ir_command": "0x49"
+    },
+    {
+     "linux_keycode": "0x191",
+     "ir_command": "0x4C"
+    },
+    {
+     "linux_keycode": "0xF9",
+     "ir_command": "0x0F"
+    },
+    {
+     "linux_keycode": "0x1D6",
+     "ir_command": "0x10"
+    },
+    {
+     "linux_keycode": "0x247",
+     "ir_command": "0x46"
+    },
+    {
+     "linux_keycode": "0xD9",
+     "ir_command": "0x0F"
+    },
+    {
+     "linux_keycode": "0x67",
+     "ir_command": "0x15"
+    },
+    {
+     "linux_keycode": "0x69",
+     "ir_command": "0x17"
+    },
+    {
+     "linux_keycode": "0x1C",
+     "ir_command": "0x19"
+    },
+    {
+     "linux_keycode": "0x6A",
+     "ir_command": "0x18"
+    },
+    {
+     "linux_keycode": "0x6C",
+     "ir_command": "0x16"
+    },
+    {
+     "linux_keycode": "0x9E",
+     "ir_command": "0x48"
+    },
+    {
+     "linux_keycode": "0x66",
+     "ir_command": "0x47"
+    },
+    {
+     "linux_keycode": "0x8A",
+     "ir_command": "0x32"
+    },
+    {
+     "linux_keycode": "0x73",
+     "ir_command": "0x23"
+    },
+    {
+     "linux_keycode": "0x72",
+     "ir_command": "0x24"
+    },
+    {
+     "linux_keycode": "0x71",
+     "ir_command": "0x25"
+    },
+    {
+     "linux_keycode": "0x192",
+     "ir_command": "0x33"
+    },
+    {
+     "linux_keycode": "0x193",
+     "ir_command": "0x34"
+    },
+    {
+     "linux_keycode": "0xBB",
+     "ir_command": "0x63"
+    },
+    {
+     "linux_keycode": "0xBE",
+     "ir_command": "0x64"
+    },
+    {
+     "linux_keycode": "0xC1",
+     "ir_command": "0x67"
+    },
+    {
+     "linux_keycode": "0xC2",
+     "ir_command": "0x68"
+    },
+    {
+     "linux_keycode": "0x16C",
+     "ir_command": "0x74"
+    },
+    {
+     "linux_keycode": "0x1D9",
+     "ir_command": "0x10"
+    },
+    {
+     "linux_keycode": "0x1DA",
+     "ir_command": "0x59"
+    }
+   ]
+  },
+  {
+   "node": "ir_keymap2",
+   "keymap_name": "Android_RC6",
+   "protocol": "RC6",
+   "customercode": "0x0000",
+   "keys": [
+    {
+     "linux_keycode": "0x74",
+     "ir_command": "0x0C"
+    },
+    {
+     "linux_keycode": "0xB",
+     "ir_command": "0x00"
+    },
+    {
+     "linux_keycode": "0x2",
+     "ir_command": "0x01"
+    },
+    {
+     "linux_keycode": "0x3",
+     "ir_command": "0x02"
+    },
+    {
+     "linux_keycode": "0x4",
+     "ir_command": "0x03"
+    },
+    {
+     "linux_keycode": "0x5",
+     "ir_command": "0x04"
+    },
+    {
+     "linux_keycode": "0x6",
+     "ir_command": "0x05"
+    },
+    {
+     "linux_keycode": "0x7",
+     "ir_command": "0x06"
+    },
+    {
+     "linux_keycode": "0x8",
+     "ir_command": "0x07"
+    },
+    {
+     "linux_keycode": "0x9",
+     "ir_command": "0x08"
+    },
+    {
+     "linux_keycode": "0xA",
+     "ir_command": "0x09"
+    },
+    {
+     "linux_keycode": "0x18E",
+     "ir_command": "0x6D"
+    },
+    {
+     "linux_keycode": "0x18F",
+     "ir_command": "0x6E"
+    },
+    {
+     "linux_keycode": "0x190",
+     "ir_command": "0x6F"
+    },
+    {
+     "linux_keycode": "0x191",
+     "ir_command": "0x70"
+    },
+    {
+     "linux_keycode": "0x67",
+     "ir_command": "0x58"
+    },
+    {
+     "linux_keycode": "0x6C",
+     "ir_command": "0x59"
+    },
+    {
+     "linux_keycode": "0x69",
+     "ir_command": "0x5A"
+    },
+    {
+     "linux_keycode": "0x6A",
+     "ir_command": "0x5B"
+    },
+    {
+     "linux_keycode": "0x1C",
+     "ir_command": "0x5C"
+    },
+    {
+     "linux_keycode": "0x192",
+     "ir_command": "0x20"
+    },
+    {
+     "linux_keycode": "0x193",
+     "ir_command": "0x21"
+    },
+    {
+     "linux_keycode": "0x73",
+     "ir_command": "0x10"
+    },
+    {
+     "linux_keycode": "0x72",
+     "ir_command": "0x11"
+    },
+    {
+     "linux_keycode": "0x68",
+     "ir_command": "0x76"
+    },
+    {
+     "linux_keycode": "0x66",
+     "ir_command": "0x54"
+    },
+    {
+     "linux_keycode": "0x8B",
+     "ir_command": "0xBF"
+    },
+    {
+     "linux_keycode": "0x9E",
+     "ir_command": "0x0A"
+    },
+    {
+     "linux_keycode": "0x71",
+     "ir_command": "0x0D"
+    },
+    {
+     "linux_keycode": "0xA7",
+     "ir_command": "0x37"
+    },
+    {
+     "linux_keycode": "0x8A",
+     "ir_command": "0xCC"
+    },
+    {
+     "linux_keycode": "0x166",
+     "ir_command": "0x0F"
+    },
+    {
+     "linux_keycode": "0xA8",
+     "ir_command": "0x2B"
+    },
+    {
+     "linux_keycode": "0x9F",
+     "ir_command": "0x28"
+    },
+    {
+     "linux_keycode": "0xCF",
+     "ir_command": "0x2C"
+    },
+    {
+     "linux_keycode": "0x77",
+     "ir_command": "0x30"
+    },
+    {
+     "linux_keycode": "0x80",
+     "ir_command": "0x31"
+    },
+    {
+     "linux_keycode": "0xD4",
+     "ir_command": "0xF5"
+    },
+    {
+     "linux_keycode": "0x174",
+     "ir_command": "0xB8"
+    },
+    {
+     "linux_keycode": "0x16D",
+     "ir_command": "0x9F"
+    },
+    {
+     "linux_keycode": "0x18B",
+     "ir_command": "0xD2"
+    },
+    {
+     "linux_keycode": "0x172",
+     "ir_command": "0x4B"
+    },
+    {
+     "linux_keycode": "0x1D4",
+     "ir_command": "0x3C"
+    },
+    {
+     "linux_keycode": "0x1D6",
+     "ir_command": "0xBA"
+    }
+   ]
+  },
+  {
+   "node": "ir_keymap3",
+   "keymap_name": "Android_RC5",
+   "protocol": "RC5",
+   "customercode": "0x0000",
+   "keys": [
+    {
+     "linux_keycode": "0x74",
+     "ir_command": "0x0C"
+    },
+    {
+     "linux_keycode": "0xB",
+     "ir_command": "0x00"
+    },
+    {
+     "linux_keycode": "0x2",
+     "ir_command": "0x01"
+    },
+    {
+     "linux_keycode": "0x3",
+     "ir_command": "0x02"
+    },
+    {
+     "linux_keycode": "0x4",
+     "ir_command": "0x03"
+    },
+    {
+     "linux_keycode": "0x5",
+     "ir_command": "0x04"
+    },
+    {
+     "linux_keycode": "0x6",
+     "ir_command": "0x05"
+    },
+    {
+     "linux_keycode": "0x7",
+     "ir_command": "0x06"
+    },
+    {
+     "linux_keycode": "0x8",
+     "ir_command": "0x07"
+    },
+    {
+     "linux_keycode": "0x9",
+     "ir_command": "0x08"
+    },
+    {
+     "linux_keycode": "0xA",
+     "ir_command": "0x09"
+    },
+    {
+     "linux_keycode": "0x67",
+     "ir_command": "0x50"
+    },
+    {
+     "linux_keycode": "0x6C",
+     "ir_command": "0x51"
+    },
+    {
+     "linux_keycode": "0x69",
+     "ir_command": "0x55"
+    },
+    {
+     "linux_keycode": "0x6A",
+     "ir_command": "0x56"
+    },
+    {
+     "linux_keycode": "0x1C",
+     "ir_command": "0x57"
+    },
+    {
+     "linux_keycode": "0x192",
+     "ir_command": "0x20"
+    },
+    {
+     "linux_keycode": "0x193",
+     "ir_command": "0x21"
+    },
+    {
+     "linux_keycode": "0x73",
+     "ir_command": "0x10"
+    },
+    {
+     "linux_keycode": "0x72",
+     "ir_command": "0x11"
+    },
+    {
+     "linux_keycode": "0x71",
+     "ir_command": "0x0D"
+    },
+    {
+     "linux_keycode": "0x1D4",
+     "ir_command": "0x3C"
+    }
+   ]
+  },
+  {
+   "node": "ir_keymap4",
+   "keymap_name": "Android_SHARP",
+   "protocol": "SHARP",
+   "customercode": "0x0010",
+   "keys": [
+    {
+     "linux_keycode": "0x74",
+     "ir_command": "0x16"
+    },
+    {
+     "linux_keycode": "0x1D4",
+     "ir_command": "0x34"
+    },
+    {
+     "linux_keycode": "0x2",
+     "ir_command": "0x01"
+    },
+    {
+     "linux_keycode": "0x3",
+     "ir_command": "0x02"
+    },
+    {
+     "linux_keycode": "0x4",
+     "ir_command": "0x03"
+    },
+    {
+     "linux_keycode": "0x5",
+     "ir_command": "0x04"
+    },
+    {
+     "linux_keycode": "0x6",
+     "ir_command": "0x05"
+    },
+    {
+     "linux_keycode": "0x7",
+     "ir_command": "0x06"
+    },
+    {
+     "linux_keycode": "0x8",
+     "ir_command": "0x07"
+    },
+    {
+     "linux_keycode": "0x9",
+     "ir_command": "0x08"
+    },
+    {
+     "linux_keycode": "0xA",
+     "ir_command": "0x09"
+    },
+    {
+     "linux_keycode": "0xB",
+     "ir_command": "0x0A"
+    },
+    {
+     "linux_keycode": "0x73",
+     "ir_command": "0x14"
+    },
+    {
+     "linux_keycode": "0x192",
+     "ir_command": "0x11"
+    },
+    {
+     "linux_keycode": "0x4F",
+     "ir_command": "0x13"
+    },
+    {
+     "linux_keycode": "0x71",
+     "ir_command": "0x17"
+    },
+    {
+     "linux_keycode": "0x72",
+     "ir_command": "0x15"
+    },
+    {
+     "linux_keycode": "0x193",
+     "ir_command": "0x12"
+    },
+    {
+     "linux_keycode": "0x188",
+     "ir_command": "0x18"
+    },
+    {
+     "linux_keycode": "0x18E",
+     "ir_command": "0xB1"
+    },
+    {
+     "linux_keycode": "0x18F",
+     "ir_command": "0xB2"
+    },
+    {
+     "linux_keycode": "0x190",
+     "ir_command": "0xB4"
+    },
+    {
+     "linux_keycode": "0x191",
+     "ir_command": "0xB3"
+    },
+    {
+     "linux_keycode": "0x67",
+     "ir_command": "0x57"
+    },
+    {
+     "linux_keycode": "0x69",
+     "ir_command": "0xF5"
+    },
+    {
+     "linux_keycode": "0x1C",
+     "ir_command": "0xF7"
+    },
+    {
+     "linux_keycode": "0x6A",
+     "ir_command": "0xF6"
+    },
+    {
+     "linux_keycode": "0x9E",
+     "ir_command": "0xF4"
+    },
+    {
+     "linux_keycode": "0x6C",
+     "ir_command": "0x58"
+    },
+    {
+     "linux_keycode": "0x8B",
+     "ir_command": "0x20"
+    },
+    {
+     "linux_keycode": "0x1D6",
+     "ir_command": "0x32"
+    },
+    {
+     "linux_keycode": "0x1F9",
+     "ir_command": "0xD3"
+    },
+    {
+     "linux_keycode": "0x1D9",
+     "ir_command": "0x40"
+    },
+    {
+     "linux_keycode": "0x1DB",
+     "ir_command": "0x4E"
+    },
+    {
+     "linux_keycode": "0x1DD",
+     "ir_command": "0x77"
+    },
+    {
+     "linux_keycode": "0x1DF",
+     "ir_command": "0xEB"
+    },
+    {
+     "linux_keycode": "0x1E3",
+     "ir_command": "0x60"
+    },
+    {
+     "linux_keycode": "0x8E",
+     "ir_command": "0x1A"
+    }
+   ]
+  },
+  {
+   "node": "ir_keymap5",
+   "keymap_name": "Android_SHARP",
+   "protocol": "SHARP",
+   "customercode": "0x000F",
+   "keys": [
+    {
+     "linux_keycode": "0x172",
+     "ir_command": "0x9F"
+    },
+    {
+     "linux_keycode": "0x1D0",
+     "ir_command": "0x0F"
+    },
+    {
+     "linux_keycode": "0x1D1",
+     "ir_command": "0x10"
+    },
+    {
+     "linux_keycode": "0x1D2",
+     "ir_command": "0x11"
+    },
+    {
+     "linux_keycode": "0x1D3",
+     "ir_command": "0x17"
+    },
+    {
+     "linux_keycode": "0x1E1",
+     "ir_command": "0x18"
+    },
+    {
+     "linux_keycode": "0x1E2",
+     "ir_command": "0x25"
+    },
+    {
+     "linux_keycode": "0x1DA",
+     "ir_command": "0x43"
+    },
+    {
+     "linux_keycode": "0x1DC",
+     "ir_command": "0x55"
+    },
+    {
+     "linux_keycode": "0x1D8",
+     "ir_command": "0xF6"
+    },
+    {
+     "linux_keycode": "0x1D7",
+     "ir_command": "0x65"
+    },
+    {
+     "linux_keycode": "0xFD",
+     "ir_command": "0xF3"
+    },
+    {
+     "linux_keycode": "0x1F6",
+     "ir_command": "0x14"
+    },
+    {
+     "linux_keycode": "0x1F7",
+     "ir_command": "0x1B"
+    },
+    {
+     "linux_keycode": "0x1F8",
+     "ir_command": "0x56"
+    }
+   ]
+  },
+  {
+   "node": "ir_keymap6",
+   "keymap_name": "Android_SHARP",
+   "protocol": "SHARP",
+   "customercode": "0x0011",
+   "keys": [
+    {
+     "linux_keycode": "0x8A",
+     "ir_command": "0xA3"
+    },
+    {
+     "linux_keycode": "0x166",
+     "ir_command": "0xA8"
+    },
+    {
+     "linux_keycode": "0xA8",
+     "ir_command": "0xC4"
+    },
+    {
+     "linux_keycode": "0xCF",
+     "ir_command": "0xC2"
+    },
+    {
+     "linux_keycode": "0x9F",
+     "ir_command": "0x04"
+    },
+    {
+     "linux_keycode": "0xA5",
+     "ir_command": "0xCC"
+    },
+    {
+     "linux_keycode": "0x77",
+     "ir_command": "0xCD"
+    },
+    {
+     "linux_keycode": "0x80",
+     "ir_command": "0xC3"
+    },
+    {
+     "linux_keycode": "0xA3",
+     "ir_command": "0xCB"
+    },
+    {
+     "linux_keycode": "0x66",
+     "ir_command": "0x6B"
+    },
+    {
+     "linux_keycode": "0x68",
+     "ir_command": "0x1D"
+    },
+    {
+     "linux_keycode": "0x200",
+     "ir_command": "0x20"
+    },
+    {
+     "linux_keycode": "0x1DE",
+     "ir_command": "0xA0"
+    },
+    {
+     "linux_keycode": "0x1E0",
+     "ir_command": "0xF3"
+    },
+    {
+     "linux_keycode": "0x89",
+     "ir_command": "0x21"
+    },
+    {
+     "linux_keycode": "0xDB",
+     "ir_command": "0x22"
+    },
+    {
+     "linux_keycode": "0x1FA",
+     "ir_command": "0x81"
+    },
+    {
+     "linux_keycode": "0x204",
+     "ir_command": "0xB1"
+    },
+    {
+     "linux_keycode": "0x205",
+     "ir_command": "0x2C"
+    },
+    {
+     "linux_keycode": "0x206",
+     "ir_command": "0x42"
+    },
+    {
+     "linux_keycode": "0x207",
+     "ir_command": "0x2F"
+    },
+    {
+     "linux_keycode": "0x208",
+     "ir_command": "0x2E"
+    },
+    {
+     "linux_keycode": "0x209",
+     "ir_command": "0x30"
+    },
+    {
+     "linux_keycode": "0x203",
+     "ir_command": "0x8A"
+    }
+   ]
+  },
+  {
+   "node": "ir_keymap7",
+   "keymap_name": "Android_SHARP_48bit",
+   "protocol": "SHARP_48bit",
+   "customercode": "0x555A",
+   "keys": [
+    {
+     "linux_keycode": "0x74",
+     "ir_command": "0x116"
+    },
+    {
+     "linux_keycode": "0x178",
+     "ir_command": "0x298"
+    },
+    {
+     "linux_keycode": "0x179",
+     "ir_command": "0x28A"
+    },
+    {
+     "linux_keycode": "0x17A",
+     "ir_command": "0x28B"
+    },
+    {
+     "linux_keycode": "0x17B",
+     "ir_command": "0x2C3"
+    },
+    {
+     "linux_keycode": "0x2",
+     "ir_command": "0x24E"
+    },
+    {
+     "linux_keycode": "0x3",
+     "ir_command": "0x24F"
+    },
+    {
+     "linux_keycode": "0x4",
+     "ir_command": "0x250"
+    },
+    {
+     "linux_keycode": "0x5",
+     "ir_command": "0x251"
+    },
+    {
+     "linux_keycode": "0x6",
+     "ir_command": "0x252"
+    },
+    {
+     "linux_keycode": "0x7",
+     "ir_command": "0x253"
+    },
+    {
+     "linux_keycode": "0x8",
+     "ir_command": "0x254"
+    },
+    {
+     "linux_keycode": "0x9",
+     "ir_command": "0x255"
+    },
+    {
+     "linux_keycode": "0xA",
+     "ir_command": "0x256"
+    },
+    {
+     "linux_keycode": "0xB",
+     "ir_command": "0x257"
+    },
+    {
+     "linux_keycode": "0x73",
+     "ir_command": "0x114"
+    },
+    {
+     "linux_keycode": "0x71",
+     "ir_command": "0x117"
+    },
+    {
+     "linux_keycode": "0x72",
+     "ir_command": "0x115"
+    },
+    {
+     "linux_keycode": "0x16D",
+     "ir_command": "0x260"
+    },
+    {
+     "linux_keycode": "0xCC",
+     "ir_command": "0x2CC"
+    },
+    {
+     "linux_keycode": "0x67",
+     "ir_command": "0x157"
+    },
+    {
+     "linux_keycode": "0xAC",
+     "ir_command": "0x2BB"
+    },
+    {
+     "linux_keycode": "0x69",
+     "ir_command": "0x1D7"
+    },
+    {
+     "linux_keycode": "0x1C",
+     "ir_command": "0x152"
+    },
+    {
+     "linux_keycode": "0x6A",
+     "ir_command": "0x1D8"
+    },
+    {
+     "linux_keycode": "0xAE",
+     "ir_command": "0x1F5"
+    },
+    {
+     "linux_keycode": "0x6C",
+     "ir_command": "0x120"
+    },
+    {
+     "linux_keycode": "0x9E",
+     "ir_command": "0x1E4"
+    },
+    {
+     "linux_keycode": "0x191",
+     "ir_command": "0x280"
+    },
+    {
+     "linux_keycode": "0x18E",
+     "ir_command": "0x281"
+    },
+    {
+     "linux_keycode": "0x18F",
+     "ir_command": "0x282"
+    },
+    {
+     "linux_keycode": "0x190",
+     "ir_command": "0x283"
+    },
+    {
+     "linux_keycode": "0x172",
+     "ir_command": "0x267"
+    },
+    {
+     "linux_keycode": "0x18B",
+     "ir_command": "0xFAD"
+    },
+    {
+     "linux_keycode": "0xA7",
+     "ir_command": "0xF93"
+    },
+    {
+     "linux_keycode": "0xCF",
+     "ir_command": "0xFA7"
+    },
+    {
+     "linux_keycode": "0x77",
+     "ir_command": "0xFA5"
+    },
+    {
+     "linux_keycode": "0x80",
+     "ir_command": "0xFA6"
+    }
+   ]
+  }
+ ]
+}

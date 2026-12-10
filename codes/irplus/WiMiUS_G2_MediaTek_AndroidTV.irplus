@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<irplus>
+  <device manufacturer="WiMiUS" model="G2 (generic MediaTek remote)" columns="12" format="WINLIRC_NEC1">
+    <!-- not on the physical remote -->
+    <button label="Power" alt="Power" span="4" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF2B2F36">0x11EE 0x847B</button>
+    <button label="Settings" alt="Settings" span="4" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF2B2F36">0x11EE 0xF00F</button>
+    <button label="Up" alt="Up" span="4" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF2B2F36">0x11EE 0xA857</button>
+    <button label="Left" alt="Left" span="4" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF2B2F36">0x11EE 0xE817</button>
+    <button label="OK" alt="OK" span="4" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF2B2F36">0x11EE 0x9867</button>
+    <button label="Right" alt="Right" span="4" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF2B2F36">0x11EE 0x18E7</button>
+    <button label="Down" alt="Down" span="4" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF2B2F36">0x11EE 0x6897</button>
+    <button label="Back" alt="Back" span="4" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF2B2F36">0x11EE 0x12ED</button>
+    <button label="Home" alt="Home" span="4" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF2B2F36">0x11EE 0xE21D</button>
+    <button label="Vol+" alt="Vol+" span="4" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF2B2F36">0x11EE 0xC43B</button>
+    <button label="Vol-" alt="Vol-" span="4" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF2B2F36">0x11EE 0x24DB</button>
+    <button label="Mute" alt="Mute" span="4" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF2B2F36">0x11EE 0xA45B</button>
+    <button label="Netflix" alt="Netflix" span="4" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF2B2F36">0x11EE 0xC639</button>
+    <button label="App" alt="App" span="4" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF2B2F36">0x11EE 0x26D9</button>
+  </device>
+</irplus>

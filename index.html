@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WiMiUS G2 projector IR remote codes: every button, every format</title>
+<meta name="description" content="Complete, tested infrared (IR) codes for the WiMiUS G2 projector remote. NEC address 0x08, Power 0x10EF50AF. Phone IR blaster hex, Flipper Zero, irplus, LIRC, Pronto, ESPHome / Home Assistant and Tasmota.">
+<link rel="canonical" href="https://baretread.github.io/wimius-g2-ir-codes/">
+<meta property="og:title" content="WiMiUS G2 projector IR remote codes">
+<meta property="og:description" content="Every button of the WiMiUS G2 remote as IR codes, tested on the projector. Use your phone's IR blaster, Flipper Zero or Home Assistant.">
+<style>
+:root{
+  --bg:#0e0f12; --panel:#16181d; --line:#262a31; --ink:#e9e6df; --dim:#9a968d; --faint:#6b6860;
+  --accent:#ff6a3d; --ok:#5fd38d; --warn:#e8b04a;
+  --mono:ui-monospace,"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;
+  --sans:ui-sans-serif,"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);
+  background-image:radial-gradient(1200px 600px at 20% -10%,#2a1a12 0%,transparent 60%),radial-gradient(900px 500px at 110% 10%,#12202a 0%,transparent 55%)}
+a{color:var(--ink);text-decoration-color:var(--accent);text-underline-offset:3px}
+code,.mono{font-family:var(--mono)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{padding:56px 0 24px}
+.eyebrow{font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.02;letter-spacing:-.025em;margin:14px 0 16px;font-weight:750;max-width:14ch}
+.lede{color:var(--dim);max-width:62ch;margin:0;font-size:18px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.fact{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:13px var(--mono);color:var(--dim)}
+.fact b{color:var(--ink);font-weight:600}
+
+/* main: remote + inspector */
+.stage{display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:start;padding:24px 0 40px}
+@media (max-width:820px){.stage{grid-template-columns:1fr}.remote-col{position:static!important;margin:0 auto}}
+.remote-col{position:sticky;top:20px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.hint{font:12px var(--mono);color:var(--faint);text-align:center}
+
+/* the remote, drawn after the real one */
+.remote{position:relative;width:200px;padding:26px 20px 34px;border-radius:100px 100px 96px 96px;
+  background:linear-gradient(160deg,#25272b 0%,#141518 38%,#0b0b0d 100%);
+  box-shadow:inset 0 1px 0 #3a3c41,inset 0 -2px 6px #000,0 30px 60px -20px #000,0 0 0 1px #050506}
+.remote::before{content:"";position:absolute;left:50%;top:12px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#050506;box-shadow:inset 0 1px 1px #000}
+.r-row{display:flex;justify-content:space-between;align-items:center}
+.k{appearance:none;border:0;cursor:pointer;color:#d9d9d9;background:radial-gradient(circle at 50% 35%,#2b2d31,#18191c);
+  box-shadow:inset 0 1px 0 #3b3d42,0 2px 3px #000;display:grid;place-items:center;transition:transform .08s,box-shadow .15s,filter .15s;position:relative}
+.k:hover{filter:brightness(1.25)}
+.k:active{transform:translateY(1px) scale(.98)}
+.k:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.k.sel{box-shadow:inset 0 1px 0 #3b3d42,0 0 0 2px var(--accent),0 0 18px -2px var(--accent)}
+.k.round{width:38px;height:38px;border-radius:50%}
+.k svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.k.bt{cursor:not-allowed;opacity:.9}
+.k.bt svg{stroke:#4f8df5}
+.apps{display:flex;gap:12px;margin-top:20px}
+.pills{display:flex;flex-direction:column;gap:9px;flex:1}
+.pill{height:28px;border-radius:14px;background:linear-gradient(#fbfbfb,#dcdcdc);box-shadow:inset 0 -1px 0 #b9b9b9,0 2px 3px #000;font-weight:800;font-size:12px;letter-spacing:-.01em}
+.pill.yt{color:#111}.pill.yt i{display:inline-block;width:15px;height:11px;background:#f00;border-radius:3px;margin-right:4px;vertical-align:-1px;position:relative}
+.pill.yt i::after{content:"";position:absolute;left:6px;top:3px;border-left:4px solid #fff;border-top:2.5px solid transparent;border-bottom:2.5px solid transparent}
+.pill.nf{color:#e50914;font-family:"Bebas Neue",Impact,"Arial Narrow",sans-serif;font-weight:900;font-size:14px;letter-spacing:.06em;transform:scaleY(1.15)}
+.pill.pv{color:#1b2530;font-size:11px;line-height:.95;font-weight:700}
+.pill.pv small{display:block;font-size:10px;font-weight:600}
+.rocker{width:40px;border-radius:20px;display:flex;flex-direction:column;overflow:hidden;box-shadow:inset 0 1px 0 #3b3d42,0 2px 3px #000;background:#1b1c1f}
+.rocker .k{height:52px;width:40px;border-radius:0;box-shadow:none;background:radial-gradient(circle at 50% 40%,#2b2d31,#18191c);font-size:20px;font-weight:300}
+.rocker .k.sel{box-shadow:inset 0 0 0 2px var(--accent)}
+.rocker .k+.k{border-top:1px solid #0b0b0d}
+.mid{margin-top:16px}
+.dpad{position:relative;width:132px;height:132px;margin:18px auto 0;border-radius:50%;
+  background:radial-gradient(circle at 50% 30%,#26282c,#111214);box-shadow:inset 0 1px 0 #3a3c41,inset 0 -3px 8px #000,0 3px 6px #000}
+.dpad .dir{position:absolute;background:transparent;box-shadow:none;border-radius:0;color:#6d6f74}
+.dpad .dir::after{content:"";width:5px;height:5px;border-radius:50%;background:#5a5c61}
+.dpad .dir:hover::after,.dpad .dir.sel::after{background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.dpad .dir.sel{box-shadow:none}
+.dpad .u{left:36px;right:36px;top:0;height:36px}.dpad .d{left:36px;right:36px;bottom:0;height:36px}
+.dpad .l{top:36px;bottom:36px;left:0;width:36px}.dpad .r{top:36px;bottom:36px;right:0;width:36px}
+.dpad .ok{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px;border-radius:50%;font-size:0}
+.live{margin-top:22px;width:100%;height:30px;border-radius:15px;background:linear-gradient(#eef5fb,#c9d6e2);color:#2a4a66;font-weight:700;font-size:14px;box-shadow:inset 0 -1px 0 #9fb2c4,0 2px 3px #000}
+
+.extras{width:100%;max-width:300px}
+.extras h3{font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:6px 0 10px;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chip{appearance:none;cursor:pointer;border:1px solid var(--line);background:#15171b;color:var(--ink);border-radius:8px;padding:6px 10px;font:13px var(--sans)}
+.chip:hover{border-color:#3b3f47}
+.chip.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.chip.dead{color:var(--faint)}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* inspector */
+.insp{border:1px solid var(--line);background:linear-gradient(180deg,#17191e,#121418);border-radius:18px;padding:26px 28px;min-height:520px}
+.insp-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.insp h2{margin:0;font-size:34px;letter-spacing:-.02em;font-weight:720}
+.badge{font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border-radius:6px;border:1px solid}
+.badge.verified{color:var(--ok);border-color:#2b5b3f;background:#11231a}
+.badge.untested{color:var(--warn);border-color:#5c4a22;background:#241d0f}
+.badge.dead{color:var(--dim);border-color:var(--line)}
+.fn{color:var(--dim);margin:8px 0 18px;min-height:1.5em}
+.big{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:12px;background:#0c0d10;border:1px solid var(--line);margin-bottom:18px;flex-wrap:wrap}
+.big .lbl{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);width:100%}
+.big code{font-size:clamp(30px,4.4vw,44px);letter-spacing:.06em;color:#fff;font-weight:600}
+.fmt{display:grid;grid-template-columns:190px 1fr auto;gap:10px 16px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.fmt .lbl{font-size:13px;color:var(--dim)}
+.fmt code{font-size:13px;color:var(--ink);word-break:break-all}
+.fmt code.long{font-size:11px;line-height:1.5;color:#c9c5bc;max-height:3.1em;overflow:hidden;display:block}
+@media (max-width:560px){.fmt{grid-template-columns:1fr auto}.fmt .lbl{grid-column:1/-1}}
+.copy{appearance:none;border:1px solid var(--line);background:#1b1e24;color:var(--ink);border-radius:7px;padding:5px 10px;font:12px var(--mono);cursor:pointer;white-space:nowrap}
+.copy:hover{border-color:var(--accent)}
+.copy.done{color:var(--ok);border-color:#2b5b3f}
+.copy.big-copy{margin-left:auto}
+.switch{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;margin-bottom:18px;background:#101216}
+.switch button{appearance:none;border:0;background:transparent;color:var(--dim);font:13px var(--sans);padding:6px 12px;border-radius:7px;cursor:pointer}
+.switch button[aria-pressed=true]{background:#23262d;color:var(--ink)}
+
+section{padding:36px 0;border-top:1px solid var(--line)}
+section h2{font-size:26px;letter-spacing:-.015em;margin:0 0 6px}
+section .sub{color:var(--dim);margin:0 0 22px;max-width:68ch}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;background:#121418}
+.card h3{margin:0 0 8px;font-size:16px}
+.card p,.card li{color:var(--dim);font-size:14px;margin:0 0 8px}
+.card ol{padding-left:18px;margin:0}
+.card code{color:var(--ink);font-size:12.5px}
+pre{background:#0b0c0f;border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow:auto;font:12.5px/1.5 var(--mono);color:#d8d4ca;margin:8px 0 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding:10px 10px;border-bottom:1px solid var(--line)}
+td{padding:9px 10px;border-bottom:1px solid #1d2026;vertical-align:top}
+td:first-child{font-weight:600;white-space:nowrap}
+td:nth-child(2){color:var(--dim)}
+tr.dead td{color:var(--faint)}
+tr.hide{display:none}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:#14161b}
+.dl{display:flex;flex-wrap:wrap;gap:10px}
+.dl a{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;background:#121418;font-size:14px}
+.dl a:hover{border-color:var(--accent)}
+.dl a span{font:12px var(--mono);color:var(--dim)}
+footer{padding:30px 0 60px;color:var(--faint);font-size:13px;border-top:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);opacity:0;background:#1f232a;border:1px solid var(--line);padding:8px 14px;border-radius:10px;font:13px var(--mono);transition:.2s}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Infrared codes · tested on the projector</div>
+  <h1>WiMiUS G2 remote, every button.</h1>
+  <p class="lede">Lost the remote, or want your phone, Flipper Zero or Home Assistant to drive the projector? These are the G2's real IR codes, read out of its firmware and checked key by key on the projector. Tap a button to get its code.</p>
+  <div class="facts">
+    <span class="fact">protocol <b>NEC</b></span>
+    <span class="fact">address <b>0x08</b> (0x08F7)</span>
+    <span class="fact">carrier <b>38 kHz</b></span>
+    <span class="fact">power <b>10EF50AF</b></span>
+    <span class="fact">wakes from standby: <b>Power, Netflix, YouTube</b></span>
+  </div>
+</header>
+
+<div class="stage">
+  <div class="remote-col">
+    <div class="remote" role="group" aria-label="WiMiUS G2 remote">
+      <div class="r-row">
+        <button class="k round" data-key="Power" aria-label="Power"><svg viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M6.3 7.3a8 8 0 1 0 11.4 0"/></svg></button>
+        <button class="k round" data-key="Focus" aria-label="Focus"><svg viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg></button>
+      </div>
+      <div class="apps">
+        <div class="pills">
+          <button class="k pill yt" data-key="YouTube" aria-label="YouTube"><span><i></i>YouTube</span></button>
+          <button class="k pill nf" data-key="Netflix" aria-label="Netflix">NETFLIX</button>
+          <button class="k pill pv" data-key="Prime Video" aria-label="Prime Video"><span>prime<small>video</small></span></button>
+        </div>
+        <div class="rocker">
+          <button class="k" data-key="Vol+" aria-label="Volume up">+</button>
+          <button class="k" data-key="Vol-" aria-label="Volume down">&minus;</button>
+        </div>
+      </div>
+      <div class="r-row mid">
+        <button class="k round bt" data-key="__mic" aria-label="Microphone (Bluetooth only, no IR code)"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+        <button class="k round" data-key="Settings" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+      </div>
+      <div class="dpad">
+        <button class="k dir u" data-key="Up" aria-label="Up"></button>
+        <button class="k dir l" data-key="Left" aria-label="Left"></button>
+        <button class="k dir r" data-key="Right" aria-label="Right"></button>
+        <button class="k dir d" data-key="Down" aria-label="Down"></button>
+        <button class="k ok" data-key="OK" aria-label="OK">OK</button>
+      </div>
+      <div class="r-row" style="margin-top:18px">
+        <button class="k round" data-key="Back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button class="k round" data-key="Home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg></button>
+      </div>
+      <button class="k live" data-key="Live TV" aria-label="Live TV">Live TV</button>
+    </div>
+    <div class="hint">The mic button is Bluetooth only and has no IR code.</div>
+    <div class="extras">
+      <h3>Not on the remote, but the G2 obeys them</h3>
+      <div class="chips" id="hidden"></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="switch" role="group" aria-label="Code set">
+      <button aria-pressed="true" data-set="wimius-g2">G2 remote · 0x08</button>
+      <button aria-pressed="false" data-set="mediatek-androidtv-8877">Generic MediaTek remote · 0x88</button>
+    </div>
+    <div class="insp" aria-live="polite">
+      <div class="insp-head"><h2 id="k-name">Power</h2><span id="k-badge" class="badge verified">verified</span></div>
+      <p class="fn" id="k-fn"></p>
+      <div class="big"><span class="lbl">32-bit NEC hex: what most phone IR apps ask for</span><code id="k-hex">10EF50AF</code><button class="copy big-copy" data-copy="k-hex">copy</button></div>
+      <div id="k-fmts"></div>
+      <div id="mtk-note" class="chips" style="justify-content:flex-start;margin-top:18px"></div>
+    </div>
+  </div>
+</div>
+
+<section id="use">
+  <h2>Use it</h2>
+  <p class="sub">Every format below sends the same signal: standard NEC at 38 kHz. Pick whatever your device speaks. Aim at the front of the projector.</p>
+  <div class="grid3">
+    <div class="card"><h3>Phone with an IR blaster</h3>
+      <ol><li>In your IR app, add a remote by manual code: <b>NEC</b>, <b>38 kHz</b>.</li>
+      <li>Enter the 8-digit hex, for example <code>10EF50AF</code> for Power.</li>
+      <li>If the app has an MSB/LSB switch, use MSB. If nothing happens, try the Pronto code.</li></ol></div>
+    <div class="card"><h3>irplus (Android)</h3>
+      <p>Import <a href="codes/irplus/WiMiUS_G2.irplus">WiMiUS_G2.irplus</a>: a ready-made layout that follows the real remote, with the hidden keys underneath.</p></div>
+    <div class="card"><h3>Flipper Zero</h3>
+      <p>Copy <a href="codes/flipper/WiMiUS_G2.ir">WiMiUS_G2.ir</a> to <code>SD/infrared/</code>. Or add buttons by hand: protocol NEC, address <code>08</code>, command from the table.</p></div>
+    <div class="card"><h3>ESPHome / Home Assistant</h3>
+<pre>button:
+  - platform: template
+    name: "Projector power"
+    on_press:
+      - remote_transmitter.transmit_nec:
+          address: 0xF708
+          command: 0xF50A</pre></div>
+    <div class="card"><h3>Tasmota</h3>
+<pre>IRsend {"Protocol":"NEC","Bits":32,"Data":"0x10EF50AF"}</pre>
+      <p style="margin-top:10px">Broadlink, Harmony and most universal-remote apps take the <b>Pronto</b> code.</p></div>
+    <div class="card"><h3>LIRC / Raspberry Pi</h3>
+      <p>Drop <a href="codes/lirc/WiMiUS_G2.lircd.conf">WiMiUS_G2.lircd.conf</a> into <code>/etc/lirc/lircd.conf.d/</code>, then <code>irsend SEND_ONCE WiMiUS_G2 POWER</code>.</p></div>
+  </div>
+</section>
+
+<section id="table">
+  <h2>All codes</h2>
+  <p class="sub">Click a row to open it above. Greyed rows are codes the projector receives but ignores.</p>
+  <div class="switch" role="group" aria-label="Table code set">
+    <button aria-pressed="true" data-tset="wimius-g2">G2 remote · 0x08</button>
+    <button aria-pressed="false" data-tset="mediatek-androidtv-8877">Generic MediaTek · 0x88</button>
+  </div>
+  <table>
+    <thead><tr><th>Button</th><th>What it does</th><th>NEC addr / cmd</th><th>32-bit hex</th><th>Status</th></tr></thead>
+    <tbody id="rows">
+<tr class="" data-remote="wimius-g2"><td>Power</td><td>Power on/off (also wakes from standby)</td><td><code>0x08 / 0x0A</code></td><td><code>10EF50AF</code></td><td>verified</td></tr>
+<tr class="" data-remote="wimius-g2"><td>Home</td><td>Home screen</td><td><code>0x08 / 0x0C</code></td><td><code>10EF30CF</code></td><td>verified</td></tr>
+<tr class="" data-remote="wimius-g2"><td>Up</td><td></td><td><code>0x08 / 0x00</code></td><td><code>10EF00FF</code></td><td>verified</td></tr>
+<tr class="" data-remote="wimius-g2"><td>Down</td><td></td><td><code>0x08 / 0x01</code></td><td><code>10EF807F</code></td><td>verified</td></tr>
+<tr class="" data-remote="wimius-g2"><td>Left</td><td></td><td><code>0x08 / 0x03</code></td><td><code>10EFC03F</code></td><td>verified</td></tr>
+<tr class="" data-remote="wimius-g2"><td>Right</td><td></td><td><code>0x08 / 0x02</code></td><td><code>10EF40BF</code></td><td>verified</td></tr>
+<tr class="" data-remote="wimius-g2"><td>Vol-</td><td></td><td><code>0x08 / 0x5D</code></td><td><code>10EFBA45</code></td><td>verified</td></tr>
+<tr class="" data-remote="wimius-g2"><td>Vol+</td><td></td><td><code>0x08 / 0x58</code></td><td><code>10EF1AE5</code></td><td>verified</td></tr>
+<tr class="" data-remote="wimius-g2"><td>Back</td><td></td><td><code>0x08 / 0x1C</code></td><td><code>10EF38C7</code></td><td>verified</td></tr>
+<tr class="" data-remote="wimius-g2"><td>OK</td><td></td><td><code>0x08 / 0x1F</code></td><td><code>10EFF807</code></td><td>verified</td></tr>
+<tr class="" data-remote="wimius-g2"><td>Settings</td><td>Google TV quick-settings panel</td><td><code>0x08 / 0x61</code></td><td><code>10EF8679</code></td><td>verified</td></tr>
+<tr class="" data-remote="wimius-g2"><td>Live TV</td><td>Live TV button (Google TV can reassign it to an app)</td><td><code>0x08 / 0x70</code></td><td><code>10EF0EF1</code></td><td>verified</td></tr>
+<tr class="" data-remote="wimius-g2"><td>Mute</td><td>Mute / unmute (not on the physical remote)</td><td><code>0x08 / 0x0D</code></td><td><code>10EFB04F</code></td><td>verified</td></tr>
+<tr class="" data-remote="wimius-g2"><td>Netflix</td><td>Launches Netflix (also wakes from standby)</td><td><code>0x08 / 0x4E</code></td><td><code>10EF728D</code></td><td>verified</td></tr>
+<tr class="" data-remote="wimius-g2"><td>YouTube</td><td>Launches YouTube (also wakes from standby)</td><td><code>0x08 / 0x4D</code></td><td><code>10EFB24D</code></td><td>verified</td></tr>
+<tr class="" data-remote="wimius-g2"><td>Prime Video</td><td>Launches Prime Video</td><td><code>0x08 / 0x2E</code></td><td><code>10EF748B</code></td><td>verified</td></tr>
+<tr class="" data-remote="wimius-g2"><td>Input</td><td>Input selector (HDMI)</td><td><code>0x08 / 0x08</code></td><td><code>10EF10EF</code></td><td>verified</td></tr>
+<tr class="" data-remote="wimius-g2"><td>App 2</td><td>Google TV assignable app button (not on the physical remote)</td><td><code>0x08 / 0x21</code></td><td><code>10EF847B</code></td><td>verified</td></tr>
+<tr class="" data-remote="wimius-g2"><td>Focus 2</td><td>Autofocus, second code (not on the physical remote)</td><td><code>0x08 / 0x06</code></td><td><code>10EF609F</code></td><td>verified</td></tr>
+<tr class="" data-remote="wimius-g2"><td>Profiles</td><td>Google TV profile switcher (not on the physical remote)</td><td><code>0x08 / 0x59</code></td><td><code>10EF9A65</code></td><td>verified</td></tr>
+<tr class="" data-remote="wimius-g2"><td>App 3</td><td>Google TV assignable app button (not on the physical remote; opens the app picker when unassigned)</td><td><code>0x08 / 0x1E</code></td><td><code>10EF7887</code></td><td>verified</td></tr>
+<tr class="dead" data-remote="wimius-g2"><td>F10</td><td>Accepted, no visible action</td><td><code>0x08 / 0x42</code></td><td><code>10EF42BD</code></td><td>no visible action</td></tr>
+<tr class="dead" data-remote="wimius-g2"><td>F11</td><td>Accepted, no visible action</td><td><code>0x08 / 0x43</code></td><td><code>10EFC23D</code></td><td>no visible action</td></tr>
+<tr class="" data-remote="wimius-g2"><td>Pair remote</td><td>Opens Bluetooth remote pairing (not on the physical remote)</td><td><code>0x08 / 0x74</code></td><td><code>10EF2ED1</code></td><td>verified</td></tr>
+<tr class="" data-remote="wimius-g2"><td>Focus</td><td>Autofocus (top-right button on the remote; captured from the real remote as scancode 0x08F720)</td><td><code>0x08 / 0x20</code></td><td><code>10EF04FB</code></td><td>verified</td></tr>
+<tr class="" data-remote="wimius-g2"><td>Projector</td><td>Projector settings menu: focus, keystone, picture (not on the physical remote)</td><td><code>0x08 / 0x38</code></td><td><code>10EF1CE3</code></td><td>verified</td></tr>
+<tr class="" data-remote="mediatek-androidtv-8877"><td>Power</td><td>Not sent (would switch it off); it is in the standby wake table, so it should power on</td><td><code>0x88 / 0x21</code></td><td><code>11EE847B</code></td><td>untested</td></tr>
+<tr class="dead" data-remote="mediatek-androidtv-8877"><td>KEY_KP1</td><td>Accepted by the receiver, no visible action</td><td><code>0x88 / 0x60</code></td><td><code>11EE06F9</code></td><td>no visible action</td></tr>
+<tr class="dead" data-remote="mediatek-androidtv-8877"><td>KEY_1</td><td>Accepted by the receiver, no visible action</td><td><code>0x88 / 0x01</code></td><td><code>11EE807F</code></td><td>no visible action</td></tr>
+<tr class="dead" data-remote="mediatek-androidtv-8877"><td>KEY_2</td><td>Accepted by the receiver, no visible action</td><td><code>0x88 / 0x02</code></td><td><code>11EE40BF</code></td><td>no visible action</td></tr>
+<tr class="dead" data-remote="mediatek-androidtv-8877"><td>KEY_3</td><td>Accepted by the receiver, no visible action</td><td><code>0x88 / 0x03</code></td><td><code>11EEC03F</code></td><td>no visible action</td></tr>
+<tr class="dead" data-remote="mediatek-androidtv-8877"><td>KEY_4</td><td>Accepted by the receiver, no visible action</td><td><code>0x88 / 0x04</code></td><td><code>11EE20DF</code></td><td>no visible action</td></tr>
+<tr class="dead" data-remote="mediatek-androidtv-8877"><td>KEY_5</td><td>Accepted by the receiver, no visible action</td><td><code>0x88 / 0x05</code></td><td><code>11EEA05F</code></td><td>no visible action</td></tr>
+<tr class="dead" data-remote="mediatek-androidtv-8877"><td>KEY_6</td><td>Accepted by the receiver, no visible action</td><td><code>0x88 / 0x06</code></td><td><code>11EE609F</code></td><td>no visible action</td></tr>
+<tr class="dead" data-remote="mediatek-androidtv-8877"><td>KEY_7</td><td>Accepted by the receiver, no visible action</td><td><code>0x88 / 0x07</code></td><td><code>11EEE01F</code></td><td>no visible action</td></tr>
+<tr class="dead" data-remote="mediatek-androidtv-8877"><td>KEY_8</td><td>Accepted by the receiver, no visible action</td><td><code>0x88 / 0x08</code></td><td><code>11EE10EF</code></td><td>no visible action</td></tr>
+<tr class="dead" data-remote="mediatek-androidtv-8877"><td>KEY_9</td><td>Accepted by the receiver, no visible action</td><td><code>0x88 / 0x09</code></td><td><code>11EE906F</code></td><td>no visible action</td></tr>
+<tr class="dead" data-remote="mediatek-androidtv-8877"><td>KEY_SUBTITLE</td><td>Accepted by the receiver, no visible action</td><td><code>0x88 / 0x58</code></td><td><code>11EE1AE5</code></td><td>no visible action</td></tr>
+<tr class="dead" data-remote="mediatek-androidtv-8877"><td>KEY_0</td><td>Accepted by the receiver, no visible action</td><td><code>0x88 / 0x0A</code></td><td><code>11EE50AF</code></td><td>no visible action</td></tr>
+<tr class="dead" data-remote="mediatek-androidtv-8877"><td>KEY_INFO</td><td>Accepted by the receiver, no visible action</td><td><code>0x88 / 0x29</code></td><td><code>11EE946B</code></td><td>no visible action</td></tr>
+<tr class="dead" data-remote="mediatek-androidtv-8877"><td>KEY_RED</td><td>Accepted by the receiver, no visible action</td><td><code>0x88 / 0x4B</code></td><td><code>11EED22D</code></td><td>no visible action</td></tr>
+<tr class="dead" data-remote="mediatek-androidtv-8877"><td>KEY_GREEN</td><td>Accepted by the receiver, no visible action</td><td><code>0x88 / 0x4A</code></td><td><code>11EE52AD</code></td><td>no visible action</td></tr>
+<tr class="dead" data-remote="mediatek-androidtv-8877"><td>KEY_YELLOW</td><td>Accepted by the receiver, no visible action</td><td><code>0x88 / 0x49</code></td><td><code>11EE926D</code></td><td>no visible action</td></tr>
+<tr class="dead" data-remote="mediatek-androidtv-8877"><td>KEY_BLUE</td><td>Accepted by the receiver, no visible action</td><td><code>0x88 / 0x4C</code></td><td><code>11EE32CD</code></td><td>no visible action</td></tr>
+<tr class="" data-remote="mediatek-androidtv-8877"><td>Settings</td><td>Google TV quick-settings panel</td><td><code>0x88 / 0x0F</code></td><td><code>11EEF00F</code></td><td>verified</td></tr>
+<tr class="dead" data-remote="mediatek-androidtv-8877"><td>KEY_FN_F5</td><td>Accepted by the receiver, no visible action</td><td><code>0x88 / 0x10</code></td><td><code>11EE08F7</code></td><td>no visible action</td></tr>
+<tr class="dead" data-remote="mediatek-androidtv-8877"><td>KEY_ASSISTANT</td><td>Accepted by the receiver, no visible action</td><td><code>0x88 / 0x46</code></td><td><code>11EE629D</code></td><td>no visible action</td></tr>
+<tr class="" data-remote="mediatek-androidtv-8877"><td>Up</td><td></td><td><code>0x88 / 0x15</code></td><td><code>11EEA857</code></td><td>verified</td></tr>
+<tr class="" data-remote="mediatek-androidtv-8877"><td>Left</td><td></td><td><code>0x88 / 0x17</code></td><td><code>11EEE817</code></td><td>verified</td></tr>
+<tr class="" data-remote="mediatek-androidtv-8877"><td>OK</td><td></td><td><code>0x88 / 0x19</code></td><td><code>11EE9867</code></td><td>verified</td></tr>
+<tr class="" data-remote="mediatek-androidtv-8877"><td>Right</td><td></td><td><code>0x88 / 0x18</code></td><td><code>11EE18E7</code></td><td>verified</td></tr>
+<tr class="" data-remote="mediatek-androidtv-8877"><td>Down</td><td></td><td><code>0x88 / 0x16</code></td><td><code>11EE6897</code></td><td>verified</td></tr>
+<tr class="" data-remote="mediatek-androidtv-8877"><td>Back</td><td></td><td><code>0x88 / 0x48</code></td><td><code>11EE12ED</code></td><td>verified</td></tr>
+<tr class="" data-remote="mediatek-androidtv-8877"><td>Home</td><td>Home screen</td><td><code>0x88 / 0x47</code></td><td><code>11EEE21D</code></td><td>verified</td></tr>
+<tr class="dead" data-remote="mediatek-androidtv-8877"><td>KEY_HELP</td><td>Accepted by the receiver, no visible action</td><td><code>0x88 / 0x32</code></td><td><code>11EE4CB3</code></td><td>no visible action</td></tr>
+<tr class="" data-remote="mediatek-androidtv-8877"><td>Vol+</td><td></td><td><code>0x88 / 0x23</code></td><td><code>11EEC43B</code></td><td>verified</td></tr>
+<tr class="" data-remote="mediatek-androidtv-8877"><td>Vol-</td><td></td><td><code>0x88 / 0x24</code></td><td><code>11EE24DB</code></td><td>verified</td></tr>
+<tr class="" data-remote="mediatek-androidtv-8877"><td>Mute</td><td>Mute / unmute</td><td><code>0x88 / 0x25</code></td><td><code>11EEA45B</code></td><td>verified</td></tr>
+<tr class="dead" data-remote="mediatek-androidtv-8877"><td>KEY_CHANNELUP</td><td>Accepted by the receiver, no visible action</td><td><code>0x88 / 0x33</code></td><td><code>11EECC33</code></td><td>no visible action</td></tr>
+<tr class="dead" data-remote="mediatek-androidtv-8877"><td>KEY_CHANNELDOWN</td><td>Accepted by the receiver, no visible action</td><td><code>0x88 / 0x34</code></td><td><code>11EE2CD3</code></td><td>no visible action</td></tr>
+<tr class="" data-remote="mediatek-androidtv-8877"><td>Netflix</td><td>Launches Netflix</td><td><code>0x88 / 0x63</code></td><td><code>11EEC639</code></td><td>verified</td></tr>
+<tr class="" data-remote="mediatek-androidtv-8877"><td>App</td><td>Google TV assignable app button</td><td><code>0x88 / 0x64</code></td><td><code>11EE26D9</code></td><td>verified</td></tr>
+<tr class="dead" data-remote="mediatek-androidtv-8877"><td>KEY_F23</td><td>Accepted by the receiver, no visible action</td><td><code>0x88 / 0x67</code></td><td><code>11EEE619</code></td><td>no visible action</td></tr>
+<tr class="dead" data-remote="mediatek-androidtv-8877"><td>KEY_F24</td><td>Accepted by the receiver, no visible action</td><td><code>0x88 / 0x68</code></td><td><code>11EE16E9</code></td><td>no visible action</td></tr>
+<tr class="dead" data-remote="mediatek-androidtv-8877"><td>KEY_FAVORITES</td><td>Accepted by the receiver, no visible action</td><td><code>0x88 / 0x74</code></td><td><code>11EE2ED1</code></td><td>no visible action</td></tr>
+<tr class="dead" data-remote="mediatek-androidtv-8877"><td>KEY_FN_F9</td><td>Accepted by the receiver, no visible action</td><td><code>0x88 / 0x59</code></td><td><code>11EE9A65</code></td><td>no visible action</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="files">
+  <h2>Download</h2>
+  <p class="sub">Generated from one source table, so every format agrees.</p>
+  <div class="dl">
+    <a href="codes/wimius-g2.csv">wimius-g2.csv <span>every format, one row per key</span></a>
+    <a href="codes/flipper/WiMiUS_G2.ir">WiMiUS_G2.ir <span>Flipper Zero</span></a>
+    <a href="codes/irplus/WiMiUS_G2.irplus">WiMiUS_G2.irplus <span>irplus layout</span></a>
+    <a href="codes/lirc/WiMiUS_G2.lircd.conf">WiMiUS_G2.lircd.conf <span>LIRC</span></a>
+    <a href="codes/irdb/8,-1.csv">8,-1.csv <span>irdb / IrScrutinizer</span></a>
+    <a href="codes/all-codes.json">all-codes.json <span>both code sets</span></a>
+  </div>
+</section>
+
+<section id="how">
+  <h2>Where these came from</h2>
+  <p class="sub">No guessing, no universal-remote brute force. The G2 (MediaTek MT5896, SDMC board, Google TV 14) keeps its remote table in a device-tree overlay, <code>/vendor/tvconfig/bsp/dtbo/ir/ir_customize_NEC_G2.dtbo</code>. Its <code>ir_keymap0</code> lists NEC customer code <code>0x08F7</code> and 26 key pairs. The standby chip's wake table says Power, Netflix and YouTube can switch the projector on. Every code was then sent from a phone and watched arriving on the projector's IR receiver. A capture of the real remote's Focus button (scancode <code>0x08F720</code>) matched the table. The projector also accepts MediaTek's generic Android TV remote (address <code>0x88</code>), shown under the second tab.</p>
+  <p class="sub">Another MediaTek TV or projector? <a href="https://github.com/BareTread/wimius-g2-ir-codes#extract-your-own">The extractor script</a> reads the same overlay from your device over ADB.</p>
+</section>
+
+<footer>Free to use (CC0). Not affiliated with WiMiUS. <a href="https://github.com/BareTread/wimius-g2-ir-codes">Source and issues on GitHub</a>. Found a key that does something else on your unit? Open an issue.</footer>
+</div>
+<div class="toast" id="toast">copied</div>
+
+<script>
+const DATA = [{"remote":"stock remote (NEC 0x08)","slug":"wimius-g2","nec_address":"0x08","customercode":"0x08F7","keys":[{"button":"Power","function":"Power on/off (also wakes from standby)","status":"verified","nec_address":"0x08","nec_command":"0x0A","hex32_msb":"10EF50AF","winlirc_nec1":"0x10EF 0x50AF","flipper":"address: 08 00 00 00 / command: 0A 00 00 00","esphome":"address: 0xF708, command: 0xF50A","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x74 KEY_POWER"},{"button":"Home","function":"Home screen","status":"verified","nec_address":"0x08","nec_command":"0x0C","hex32_msb":"10EF30CF","winlirc_nec1":"0x10EF 0x30CF","flipper":"address: 08 00 00 00 / command: 0C 00 00 00","esphome":"address: 0xF708, command: 0xF30C","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x66 KEY_HOME"},{"button":"Up","function":"","status":"verified","nec_address":"0x08","nec_command":"0x00","hex32_msb":"10EF00FF","winlirc_nec1":"0x10EF 0x00FF","flipper":"address: 08 00 00 00 / command: 00 00 00 00","esphome":"address: 0xF708, command: 0xFF00","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x67 KEY_UP"},{"button":"Down","function":"","status":"verified","nec_address":"0x08","nec_command":"0x01","hex32_msb":"10EF807F","winlirc_nec1":"0x10EF 0x807F","flipper":"address: 08 00 00 00 / command: 01 00 00 00","esphome":"address: 0xF708, command: 0xFE01","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x6C KEY_DOWN"},{"button":"Left","function":"","status":"verified","nec_address":"0x08","nec_command":"0x03","hex32_msb":"10EFC03F","winlirc_nec1":"0x10EF 0xC03F","flipper":"address: 08 00 00 00 / command: 03 00 00 00","esphome":"address: 0xF708, command: 0xFC03","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x69 KEY_LEFT"},{"button":"Right","function":"","status":"verified","nec_address":"0x08","nec_command":"0x02","hex32_msb":"10EF40BF","winlirc_nec1":"0x10EF 0x40BF","flipper":"address: 08 00 00 00 / command: 02 00 00 00","esphome":"address: 0xF708, command: 0xFD02","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x6A KEY_RIGHT"},{"button":"Vol-","function":"","status":"verified","nec_address":"0x08","nec_command":"0x5D","hex32_msb":"10EFBA45","winlirc_nec1":"0x10EF 0xBA45","flipper":"address: 08 00 00 00 / command: 5D 00 00 00","esphome":"address: 0xF708, command: 0xA25D","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x72 KEY_VOLUMEDOWN"},{"button":"Vol+","function":"","status":"verified","nec_address":"0x08","nec_command":"0x58","hex32_msb":"10EF1AE5","winlirc_nec1":"0x10EF 0x1AE5","flipper":"address: 08 00 00 00 / command: 58 00 00 00","esphome":"address: 0xF708, command: 0xA758","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0015 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0040 0015 0015 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x73 KEY_VOLUMEUP"},{"button":"Back","function":"","status":"verified","nec_address":"0x08","nec_command":"0x1C","hex32_msb":"10EF38C7","winlirc_nec1":"0x10EF 0x38C7","flipper":"address: 08 00 00 00 / command: 1C 00 00 00","esphome":"address: 0xF708, command: 0xE31C","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x9E KEY_BACK"},{"button":"OK","function":"","status":"verified","nec_address":"0x08","nec_command":"0x1F","hex32_msb":"10EFF807","winlirc_nec1":"0x10EF 0xF807","flipper":"address: 08 00 00 00 / command: 1F 00 00 00","esphome":"address: 0xF708, command: 0xE01F","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x1C KEY_ENTER"},{"button":"Settings","function":"Google TV quick-settings panel","status":"verified","nec_address":"0x08","nec_command":"0x61","hex32_msb":"10EF8679","winlirc_nec1":"0x10EF 0x8679","flipper":"address: 08 00 00 00 / command: 61 00 00 00","esphome":"address: 0xF708, command: 0x9E61","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0xF9 (vendor 249)"},{"button":"Live TV","function":"Live TV button (Google TV can reassign it to an app)","status":"verified","nec_address":"0x08","nec_command":"0x70","hex32_msb":"10EF0EF1","winlirc_nec1":"0x10EF 0x0EF1","flipper":"address: 08 00 00 00 / command: 70 00 00 00","esphome":"address: 0xF708, command: 0x8F70","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x179 KEY_TV"},{"button":"Mute","function":"Mute / unmute (not on the physical remote)","status":"verified","nec_address":"0x08","nec_command":"0x0D","hex32_msb":"10EFB04F","winlirc_nec1":"0x10EF 0xB04F","flipper":"address: 08 00 00 00 / command: 0D 00 00 00","esphome":"address: 0xF708, command: 0xF20D","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x3B KEY_F1"},{"button":"Netflix","function":"Launches Netflix (also wakes from standby)","status":"verified","nec_address":"0x08","nec_command":"0x4E","hex32_msb":"10EF728D","winlirc_nec1":"0x10EF 0x728D","flipper":"address: 08 00 00 00 / command: 4E 00 00 00","esphome":"address: 0xF708, command: 0xB14E","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0040 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0015 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0xBB KEY_F17"},{"button":"YouTube","function":"Launches YouTube (also wakes from standby)","status":"verified","nec_address":"0x08","nec_command":"0x4D","hex32_msb":"10EFB24D","winlirc_nec1":"0x10EF 0xB24D","flipper":"address: 08 00 00 00 / command: 4D 00 00 00","esphome":"address: 0xF708, command: 0xB24D","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0040 0015 0040 0015 0015 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x3D KEY_F3"},{"button":"Prime Video","function":"Launches Prime Video","status":"verified","nec_address":"0x08","nec_command":"0x2E","hex32_msb":"10EF748B","winlirc_nec1":"0x10EF 0x748B","flipper":"address: 08 00 00 00 / command: 2E 00 00 00","esphome":"address: 0xF708, command: 0xD12E","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x3E KEY_F4"},{"button":"Input","function":"Input selector (HDMI)","status":"verified","nec_address":"0x08","nec_command":"0x08","hex32_msb":"10EF10EF","winlirc_nec1":"0x10EF 0x10EF","flipper":"address: 08 00 00 00 / command: 08 00 00 00","esphome":"address: 0xF708, command: 0xF708","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x3F KEY_F5"},{"button":"App 2","function":"Google TV assignable app button (not on the physical remote)","status":"verified","nec_address":"0x08","nec_command":"0x21","hex32_msb":"10EF847B","winlirc_nec1":"0x10EF 0x847B","flipper":"address: 08 00 00 00 / command: 21 00 00 00","esphome":"address: 0xF708, command: 0xDE21","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x40 KEY_F6"},{"button":"Focus 2","function":"Autofocus, second code (not on the physical remote)","status":"verified","nec_address":"0x08","nec_command":"0x06","hex32_msb":"10EF609F","winlirc_nec1":"0x10EF 0x609F","flipper":"address: 08 00 00 00 / command: 06 00 00 00","esphome":"address: 0xF708, command: 0xF906","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x41 KEY_F7"},{"button":"Profiles","function":"Google TV profile switcher (not on the physical remote)","status":"verified","nec_address":"0x08","nec_command":"0x59","hex32_msb":"10EF9A65","winlirc_nec1":"0x10EF 0x9A65","flipper":"address: 08 00 00 00 / command: 59 00 00 00","esphome":"address: 0xF708, command: 0xA659","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0040 0015 0040 0015 0015 0015 0040 0015 0015 0015 0015 0015 0040 0015 0040 0015 0015 0015 0015 0015 0040 0015 0015 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x42 KEY_F8"},{"button":"App 3","function":"Google TV assignable app button (not on the physical remote; opens the app picker when unassigned)","status":"verified","nec_address":"0x08","nec_command":"0x1E","hex32_msb":"10EF7887","winlirc_nec1":"0x10EF 0x7887","flipper":"address: 08 00 00 00 / command: 1E 00 00 00","esphome":"address: 0xF708, command: 0xE11E","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x43 KEY_F9"},{"button":"F10","function":"Accepted, no visible action","status":"no visible action","nec_address":"0x08","nec_command":"0x42","hex32_msb":"10EF42BD","winlirc_nec1":"0x10EF 0x42BD","flipper":"address: 08 00 00 00 / command: 42 00 00 00","esphome":"address: 0xF708, command: 0xBD42","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x44 KEY_F10"},{"button":"F11","function":"Accepted, no visible action","status":"no visible action","nec_address":"0x08","nec_command":"0x43","hex32_msb":"10EFC23D","winlirc_nec1":"0x10EF 0xC23D","flipper":"address: 08 00 00 00 / command: 43 00 00 00","esphome":"address: 0xF708, command: 0xBC43","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x57 KEY_F11"},{"button":"Pair remote","function":"Opens Bluetooth remote pairing (not on the physical remote)","status":"verified","nec_address":"0x08","nec_command":"0x74","hex32_msb":"10EF2ED1","winlirc_nec1":"0x10EF 0x2ED1","flipper":"address: 08 00 00 00 / command: 74 00 00 00","esphome":"address: 0xF708, command: 0x8B74","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x58 KEY_F12"},{"button":"Focus","function":"Autofocus (top-right button on the remote; captured from the real remote as scancode 0x08F720)","status":"verified","nec_address":"0x08","nec_command":"0x20","hex32_msb":"10EF04FB","winlirc_nec1":"0x10EF 0x04FB","flipper":"address: 08 00 00 00 / command: 20 00 00 00","esphome":"address: 0xF708, command: 0xDF20","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0xB7 KEY_F13"},{"button":"Projector","function":"Projector settings menu: focus, keystone, picture (not on the physical remote)","status":"verified","nec_address":"0x08","nec_command":"0x38","hex32_msb":"10EF1CE3","winlirc_nec1":"0x10EF 0x1CE3","flipper":"address: 08 00 00 00 / command: 38 00 00 00","esphome":"address: 0xF708, command: 0xC738","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0xB8 KEY_F14"}]},{"remote":"generic MediaTek Android TV remote (NEC 0x88), also accepted","slug":"mediatek-androidtv-8877","nec_address":"0x88","customercode":"0x8877","keys":[{"button":"Power","function":"Not sent (would switch it off); it is in the standby wake table, so it should power on","status":"untested","nec_address":"0x88","nec_command":"0x21","hex32_msb":"11EE847B","winlirc_nec1":"0x11EE 0x847B","flipper":"address: 88 00 00 00 / command: 21 00 00 00","esphome":"address: 0x7788, command: 0xDE21","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x74 KEY_POWER"},{"button":"KEY_KP1","function":"Accepted by the receiver, no visible action","status":"no visible action","nec_address":"0x88","nec_command":"0x60","hex32_msb":"11EE06F9","winlirc_nec1":"0x11EE 0x06F9","flipper":"address: 88 00 00 00 / command: 60 00 00 00","esphome":"address: 0x7788, command: 0x9F60","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x4F KEY_KP1"},{"button":"KEY_1","function":"Accepted by the receiver, no visible action","status":"no visible action","nec_address":"0x88","nec_command":"0x01","hex32_msb":"11EE807F","winlirc_nec1":"0x11EE 0x807F","flipper":"address: 88 00 00 00 / command: 01 00 00 00","esphome":"address: 0x7788, command: 0xFE01","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x2 KEY_1"},{"button":"KEY_2","function":"Accepted by the receiver, no visible action","status":"no visible action","nec_address":"0x88","nec_command":"0x02","hex32_msb":"11EE40BF","winlirc_nec1":"0x11EE 0x40BF","flipper":"address: 88 00 00 00 / command: 02 00 00 00","esphome":"address: 0x7788, command: 0xFD02","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x3 KEY_2"},{"button":"KEY_3","function":"Accepted by the receiver, no visible action","status":"no visible action","nec_address":"0x88","nec_command":"0x03","hex32_msb":"11EEC03F","winlirc_nec1":"0x11EE 0xC03F","flipper":"address: 88 00 00 00 / command: 03 00 00 00","esphome":"address: 0x7788, command: 0xFC03","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x4 KEY_3"},{"button":"KEY_4","function":"Accepted by the receiver, no visible action","status":"no visible action","nec_address":"0x88","nec_command":"0x04","hex32_msb":"11EE20DF","winlirc_nec1":"0x11EE 0x20DF","flipper":"address: 88 00 00 00 / command: 04 00 00 00","esphome":"address: 0x7788, command: 0xFB04","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x5 KEY_4"},{"button":"KEY_5","function":"Accepted by the receiver, no visible action","status":"no visible action","nec_address":"0x88","nec_command":"0x05","hex32_msb":"11EEA05F","winlirc_nec1":"0x11EE 0xA05F","flipper":"address: 88 00 00 00 / command: 05 00 00 00","esphome":"address: 0x7788, command: 0xFA05","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x6 KEY_5"},{"button":"KEY_6","function":"Accepted by the receiver, no visible action","status":"no visible action","nec_address":"0x88","nec_command":"0x06","hex32_msb":"11EE609F","winlirc_nec1":"0x11EE 0x609F","flipper":"address: 88 00 00 00 / command: 06 00 00 00","esphome":"address: 0x7788, command: 0xF906","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x7 KEY_6"},{"button":"KEY_7","function":"Accepted by the receiver, no visible action","status":"no visible action","nec_address":"0x88","nec_command":"0x07","hex32_msb":"11EEE01F","winlirc_nec1":"0x11EE 0xE01F","flipper":"address: 88 00 00 00 / command: 07 00 00 00","esphome":"address: 0x7788, command: 0xF807","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x8 KEY_7"},{"button":"KEY_8","function":"Accepted by the receiver, no visible action","status":"no visible action","nec_address":"0x88","nec_command":"0x08","hex32_msb":"11EE10EF","winlirc_nec1":"0x11EE 0x10EF","flipper":"address: 88 00 00 00 / command: 08 00 00 00","esphome":"address: 0x7788, command: 0xF708","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x9 KEY_8"},{"button":"KEY_9","function":"Accepted by the receiver, no visible action","status":"no visible action","nec_address":"0x88","nec_command":"0x09","hex32_msb":"11EE906F","winlirc_nec1":"0x11EE 0x906F","flipper":"address: 88 00 00 00 / command: 09 00 00 00","esphome":"address: 0x7788, command: 0xF609","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0xA KEY_9"},{"button":"KEY_SUBTITLE","function":"Accepted by the receiver, no visible action","status":"no visible action","nec_address":"0x88","nec_command":"0x58","hex32_msb":"11EE1AE5","winlirc_nec1":"0x11EE 0x1AE5","flipper":"address: 88 00 00 00 / command: 58 00 00 00","esphome":"address: 0x7788, command: 0xA758","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0015 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0040 0015 0015 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x172 KEY_SUBTITLE"},{"button":"KEY_0","function":"Accepted by the receiver, no visible action","status":"no visible action","nec_address":"0x88","nec_command":"0x0A","hex32_msb":"11EE50AF","winlirc_nec1":"0x11EE 0x50AF","flipper":"address: 88 00 00 00 / command: 0A 00 00 00","esphome":"address: 0x7788, command: 0xF50A","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0040 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0xB KEY_0"},{"button":"KEY_INFO","function":"Accepted by the receiver, no visible action","status":"no visible action","nec_address":"0x88","nec_command":"0x29","hex32_msb":"11EE946B","winlirc_nec1":"0x11EE 0x946B","flipper":"address: 88 00 00 00 / command: 29 00 00 00","esphome":"address: 0x7788, command: 0xD629","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0015 0015 0015 0015 0040 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0015 0015 0040 0015 0015 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x166 KEY_INFO"},{"button":"KEY_RED","function":"Accepted by the receiver, no visible action","status":"no visible action","nec_address":"0x88","nec_command":"0x4B","hex32_msb":"11EED22D","winlirc_nec1":"0x11EE 0xD22D","flipper":"address: 88 00 00 00 / command: 4B 00 00 00","esphome":"address: 0x7788, command: 0xB44B","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0015 0015 0040 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0040 0015 0040 0015 0015 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x18E KEY_RED"},{"button":"KEY_GREEN","function":"Accepted by the receiver, no visible action","status":"no visible action","nec_address":"0x88","nec_command":"0x4A","hex32_msb":"11EE52AD","winlirc_nec1":"0x11EE 0x52AD","flipper":"address: 88 00 00 00 / command: 4A 00 00 00","esphome":"address: 0x7788, command: 0xB54A","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0040 0015 0015 0015 0040 0015 0015 0015 0015 0015 0040 0015 0015 0015 0040 0015 0015 0015 0040 0015 0015 0015 0040 0015 0040 0015 0015 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x18F KEY_GREEN"},{"button":"KEY_YELLOW","function":"Accepted by the receiver, no visible action","status":"no visible action","nec_address":"0x88","nec_command":"0x49","hex32_msb":"11EE926D","winlirc_nec1":"0x11EE 0x926D","flipper":"address: 88 00 00 00 / command: 49 00 00 00","esphome":"address: 0x7788, command: 0xB649","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0015 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x190 KEY_YELLOW"},{"button":"KEY_BLUE","function":"Accepted by the receiver, no visible action","status":"no visible action","nec_address":"0x88","nec_command":"0x4C","hex32_msb":"11EE32CD","winlirc_nec1":"0x11EE 0x32CD","flipper":"address: 88 00 00 00 / command: 4C 00 00 00","esphome":"address: 0x7788, command: 0xB34C","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0015 0015 0015 0015 0040 0015 0015 0015 0040 0015 0040 0015 0015 0015 0015 0015 0040 0015 0040 0015 0015 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x191 KEY_BLUE"},{"button":"Settings","function":"Google TV quick-settings panel","status":"verified","nec_address":"0x88","nec_command":"0x0F","hex32_msb":"11EEF00F","winlirc_nec1":"0x11EE 0xF00F","flipper":"address: 88 00 00 00 / command: 0F 00 00 00","esphome":"address: 0x7788, command: 0xF00F","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0xF9 (vendor 249)"},{"button":"KEY_FN_F5","function":"Accepted by the receiver, no visible action","status":"no visible action","nec_address":"0x88","nec_command":"0x10","hex32_msb":"11EE08F7","winlirc_nec1":"0x11EE 0x08F7","flipper":"address: 88 00 00 00 / command: 10 00 00 00","esphome":"address: 0x7788, command: 0xEF10","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x1D6 KEY_FN_F5"},{"button":"KEY_ASSISTANT","function":"Accepted by the receiver, no visible action","status":"no visible action","nec_address":"0x88","nec_command":"0x46","hex32_msb":"11EE629D","winlirc_nec1":"0x11EE 0x629D","flipper":"address: 88 00 00 00 / command: 46 00 00 00","esphome":"address: 0x7788, command: 0xB946","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0040 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x247 KEY_ASSISTANT"},{"button":"Up","function":"","status":"verified","nec_address":"0x88","nec_command":"0x15","hex32_msb":"11EEA857","winlirc_nec1":"0x11EE 0xA857","flipper":"address: 88 00 00 00 / command: 15 00 00 00","esphome":"address: 0x7788, command: 0xEA15","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0015 0015 0040 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x67 KEY_UP"},{"button":"Left","function":"","status":"verified","nec_address":"0x88","nec_command":"0x17","hex32_msb":"11EEE817","winlirc_nec1":"0x11EE 0xE817","flipper":"address: 88 00 00 00 / command: 17 00 00 00","esphome":"address: 0x7788, command: 0xE817","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x69 KEY_LEFT"},{"button":"OK","function":"","status":"verified","nec_address":"0x88","nec_command":"0x19","hex32_msb":"11EE9867","winlirc_nec1":"0x11EE 0x9867","flipper":"address: 88 00 00 00 / command: 19 00 00 00","esphome":"address: 0x7788, command: 0xE619","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0015 0015 0015 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x1C KEY_ENTER"},{"button":"Right","function":"","status":"verified","nec_address":"0x88","nec_command":"0x18","hex32_msb":"11EE18E7","winlirc_nec1":"0x11EE 0x18E7","flipper":"address: 88 00 00 00 / command: 18 00 00 00","esphome":"address: 0x7788, command: 0xE718","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x6A KEY_RIGHT"},{"button":"Down","function":"","status":"verified","nec_address":"0x88","nec_command":"0x16","hex32_msb":"11EE6897","winlirc_nec1":"0x11EE 0x6897","flipper":"address: 88 00 00 00 / command: 16 00 00 00","esphome":"address: 0x7788, command: 0xE916","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0040 0015 0040 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x6C KEY_DOWN"},{"button":"Back","function":"","status":"verified","nec_address":"0x88","nec_command":"0x48","hex32_msb":"11EE12ED","winlirc_nec1":"0x11EE 0x12ED","flipper":"address: 88 00 00 00 / command: 48 00 00 00","esphome":"address: 0x7788, command: 0xB748","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0015 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x9E KEY_BACK"},{"button":"Home","function":"Home screen","status":"verified","nec_address":"0x88","nec_command":"0x47","hex32_msb":"11EEE21D","winlirc_nec1":"0x11EE 0xE21D","flipper":"address: 88 00 00 00 / command: 47 00 00 00","esphome":"address: 0x7788, command: 0xB847","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x66 KEY_HOME"},{"button":"KEY_HELP","function":"Accepted by the receiver, no visible action","status":"no visible action","nec_address":"0x88","nec_command":"0x32","hex32_msb":"11EE4CB3","winlirc_nec1":"0x11EE 0x4CB3","flipper":"address: 88 00 00 00 / command: 32 00 00 00","esphome":"address: 0x7788, command: 0xCD32","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0040 0015 0040 0015 0015 0015 0015 0015 0040 0015 0015 0015 0040 0015 0040 0015 0015 0015 0015 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x8A KEY_HELP"},{"button":"Vol+","function":"","status":"verified","nec_address":"0x88","nec_command":"0x23","hex32_msb":"11EEC43B","winlirc_nec1":"0x11EE 0xC43B","flipper":"address: 88 00 00 00 / command: 23 00 00 00","esphome":"address: 0x7788, command: 0xDC23","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x73 KEY_VOLUMEUP"},{"button":"Vol-","function":"","status":"verified","nec_address":"0x88","nec_command":"0x24","hex32_msb":"11EE24DB","winlirc_nec1":"0x11EE 0x24DB","flipper":"address: 88 00 00 00 / command: 24 00 00 00","esphome":"address: 0x7788, command: 0xDB24","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x72 KEY_VOLUMEDOWN"},{"button":"Mute","function":"Mute / unmute","status":"verified","nec_address":"0x88","nec_command":"0x25","hex32_msb":"11EEA45B","winlirc_nec1":"0x11EE 0xA45B","flipper":"address: 88 00 00 00 / command: 25 00 00 00","esphome":"address: 0x7788, command: 0xDA25","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0015 0015 0040 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x71 KEY_MUTE"},{"button":"KEY_CHANNELUP","function":"Accepted by the receiver, no visible action","status":"no visible action","nec_address":"0x88","nec_command":"0x33","hex32_msb":"11EECC33","winlirc_nec1":"0x11EE 0xCC33","flipper":"address: 88 00 00 00 / command: 33 00 00 00","esphome":"address: 0x7788, command: 0xCC33","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0015 0015 0015 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0015 0015 0015 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x192 KEY_CHANNELUP"},{"button":"KEY_CHANNELDOWN","function":"Accepted by the receiver, no visible action","status":"no visible action","nec_address":"0x88","nec_command":"0x34","hex32_msb":"11EE2CD3","winlirc_nec1":"0x11EE 0x2CD3","flipper":"address: 88 00 00 00 / command: 34 00 00 00","esphome":"address: 0x7788, command: 0xCB34","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0040 0015 0040 0015 0015 0015 0015 0015 0040 0015 0040 0015 0015 0015 0040 0015 0015 0015 0015 0015 0040 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x193 KEY_CHANNELDOWN"},{"button":"Netflix","function":"Launches Netflix","status":"verified","nec_address":"0x88","nec_command":"0x63","hex32_msb":"11EEC639","winlirc_nec1":"0x11EE 0xC639","flipper":"address: 88 00 00 00 / command: 63 00 00 00","esphome":"address: 0x7788, command: 0x9C63","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0xBB KEY_F17"},{"button":"App","function":"Google TV assignable app button","status":"verified","nec_address":"0x88","nec_command":"0x64","hex32_msb":"11EE26D9","winlirc_nec1":"0x11EE 0x26D9","flipper":"address: 88 00 00 00 / command: 64 00 00 00","esphome":"address: 0x7788, command: 0x9B64","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0015 0015 0015 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0xBE KEY_F20"},{"button":"KEY_F23","function":"Accepted by the receiver, no visible action","status":"no visible action","nec_address":"0x88","nec_command":"0x67","hex32_msb":"11EEE619","winlirc_nec1":"0x11EE 0xE619","flipper":"address: 88 00 00 00 / command: 67 00 00 00","esphome":"address: 0x7788, command: 0x9867","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0015 0015 0015 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0xC1 KEY_F23"},{"button":"KEY_F24","function":"Accepted by the receiver, no visible action","status":"no visible action","nec_address":"0x88","nec_command":"0x68","hex32_msb":"11EE16E9","winlirc_nec1":"0x11EE 0x16E9","flipper":"address: 88 00 00 00 / command: 68 00 00 00","esphome":"address: 0x7788, command: 0x9768","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0015 0015 0015 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0xC2 KEY_F24"},{"button":"KEY_FAVORITES","function":"Accepted by the receiver, no visible action","status":"no visible action","nec_address":"0x88","nec_command":"0x74","hex32_msb":"11EE2ED1","winlirc_nec1":"0x11EE 0x2ED1","flipper":"address: 88 00 00 00 / command: 74 00 00 00","esphome":"address: 0x7788, command: 0x8B74","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x16C KEY_FAVORITES"},{"button":"KEY_FN_F9","function":"Accepted by the receiver, no visible action","status":"no visible action","nec_address":"0x88","nec_command":"0x59","hex32_msb":"11EE9A65","winlirc_nec1":"0x11EE 0x9A65","flipper":"address: 88 00 00 00 / command: 59 00 00 00","esphome":"address: 0x7788, command: 0xA659","pronto":"0000 006D 0022 0002 0156 00AB 0015 0015 0015 0015 0015 0015 0015 0040 0015 0015 0015 0015 0015 0015 0015 0040 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0040 0015 0040 0015 0015 0015 0040 0015 0015 0015 0015 0015 0040 0015 0040 0015 0015 0015 0040 0015 0015 0015 0015 0015 0040 0015 0040 0015 0015 0015 0015 0015 0040 0015 0015 0015 0040 0015 0605 0156 0056 0015 0E4A","linux_keycode":"0x1DA KEY_FN_F9"}]}];
+const sets = Object.fromEntries(DATA.map(r => [r.slug, r]));
+let cur = "wimius-g2";
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const find = (set, name) => sets[set].keys.find(k => k.button === name);
+const PHYSICAL = new Set([...document.querySelectorAll(".remote [data-key]")].map(b => b.dataset.key));
+
+function fmts(k) {
+  return [
+    ["NEC address / command", `${k.nec_address} / ${k.nec_command}`],
+    ["LIRC · irplus WINLIRC_NEC1", k.winlirc_nec1],
+    ["Flipper Zero (NEC)", k.flipper],
+    ["ESPHome transmit_nec", k.esphome],
+    ["Tasmota", `IRsend {"Protocol":"NEC","Bits":32,"Data":"0x${k.hex32_msb}"}`],
+    ["Pronto hex", k.pronto, true],
+    ["Linux keycode", k.linux_keycode],
+  ];
+}
+
+function show(set, name, scroll) {
+  const k = find(set, name);
+  if (!k) return;
+  if (set !== cur) setSet(set);
+  document.querySelectorAll(".sel").forEach(e => e.classList.remove("sel"));
+  if (set === "wimius-g2") document.querySelectorAll(`[data-key="${CSS.escape(name)}"]`).forEach(e => e.classList.add("sel"));
+  document.querySelectorAll(`.chip[data-name="${CSS.escape(name)}"][data-set="${set}"]`).forEach(e => e.classList.add("sel"));
+  $("#k-name").textContent = k.button;
+  const dead = k.status === "no visible action";
+  const b = $("#k-badge");
+  b.textContent = k.status;
+  b.className = "badge " + (dead ? "dead" : k.status);
+  $("#k-fn").textContent = k.function || "";
+  $("#k-hex").textContent = k.hex32_msb;
+  $("#k-fmts").innerHTML = fmts(k).map(([l, v, long], i) =>
+    `<div class="fmt"><span class="lbl">${l}</span><code id="f${i}" class="${long ? "long" : ""}">${esc(v)}</code><button class="copy" data-copy="f${i}">copy</button></div>`).join("");
+  if (scroll && innerWidth < 820) $(".insp").scrollIntoView({behavior: "smooth", block: "start"});
+}
+
+function chips(set, el, filter) {
+  el.innerHTML = sets[set].keys.filter(filter).map(k =>
+    `<button class="chip ${k.status === "no visible action" ? "dead" : ""}" data-set="${set}" data-name="${esc(k.button)}">${esc(k.button)}</button>`).join("");
+}
+
+function setSet(set) {
+  cur = set;
+  document.querySelectorAll("[data-set]").forEach(b => { if (b.tagName === "BUTTON" && b.parentElement.classList.contains("switch")) b.setAttribute("aria-pressed", b.dataset.set === set); });
+  if (set === "mediatek-androidtv-8877") chips(set, $("#mtk-note"), () => true);
+  else $("#mtk-note").innerHTML = "";
+}
+
+function setTable(set) {
+  document.querySelectorAll("[data-tset]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tset === set));
+  document.querySelectorAll("#rows tr").forEach(tr => tr.classList.toggle("hide", tr.dataset.remote !== set));
+}
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("button, tr");
+  if (!t) return;
+  if (t.dataset.copy) {
+    navigator.clipboard.writeText(document.getElementById(t.dataset.copy).textContent).then(() => {
+      t.textContent = "copied"; t.classList.add("done");
+      setTimeout(() => { t.textContent = "copy"; t.classList.remove("done"); }, 1200);
+    });
+  } else if (t.dataset.key) {
+    if (t.dataset.key === "__mic") { toast("Mic is Bluetooth only: no IR code"); return; }
+    show("wimius-g2", t.dataset.key, true);
+  } else if (t.dataset.name) {
+    show(t.dataset.set, t.dataset.name, true);
+  } else if (t.dataset.set && t.parentElement.classList.contains("switch")) {
+    setSet(t.dataset.set);
+    show(t.dataset.set, t.dataset.set === "wimius-g2" ? "Power" : "Mute");
+  } else if (t.dataset.tset) {
+    setTable(t.dataset.tset);
+  } else if (t.tagName === "TR" && t.dataset.remote) {
+    show(t.dataset.remote, t.cells[0].textContent, false);
+    window.scrollTo({top: $(".stage").offsetTop - 10, behavior: "smooth"});
+  }
+});
+
+function toast(msg) {
+  const el = $("#toast"); el.textContent = msg; el.classList.add("on");
+  clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 1600);
+}
+
+chips("wimius-g2", $("#hidden"), k => !PHYSICAL.has(k.button) && k.status !== "no visible action");
+setTable("wimius-g2");
+show("wimius-g2", "Power");
+</script>
+</body>
+</html>
