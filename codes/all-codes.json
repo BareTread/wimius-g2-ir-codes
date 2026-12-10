@@ -189,7 +189,7 @@
    },
    {
     "button": "Netflix",
-    "function": "Launches Netflix (also wakes from standby)",
+    "function": "Launches Netflix; also switches the projector on from standby",
     "status": "verified",
     "nec_address": "0x08",
     "nec_command": "0x4E",
@@ -203,7 +203,7 @@
    },
    {
     "button": "YouTube",
-    "function": "Launches YouTube (also wakes from standby)",
+    "function": "Launches YouTube (listed in the wake table, but did not wake the tested unit)",
     "status": "verified",
     "nec_address": "0x08",
     "nec_command": "0x4D",

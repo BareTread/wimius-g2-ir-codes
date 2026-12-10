@@ -150,7 +150,7 @@ footer{padding:30px 0 60px;color:var(--faint);font-size:13px;border-top:1px soli
     <span class="fact">address <b>0x08</b> (0x08F7)</span>
     <span class="fact">carrier <b>38 kHz</b></span>
     <span class="fact">power <b>10EF50AF</b></span>
-    <span class="fact">wakes from standby: <b>Power, Netflix, YouTube</b></span>
+    <span class="fact">wakes from standby: <b>Power, Netflix</b></span>
   </div>
 </header>
 
@@ -239,7 +239,7 @@ data:
   command: "b64:JgBIAAABEokRERER…"</pre>
       <p style="margin-top:10px">Copy the full <b>Broadlink</b> code for any button above. Generated with the same encoder python-broadlink uses, but not yet tried on a Broadlink unit.</p></div>
     <div class="card"><h3>Power on, not toggle</h3>
-      <p>Power is a toggle: if an automation loses track, "movie night" switches the projector <i>off</i>. The firmware's standby wake table also lists <b>YouTube</b> (<code>10EFB24D</code>) and <b>Netflix</b> (<code>10EF728D</code>), so sending one of those should switch it on from standby. If it's already on, it just opens the app. Follow with <b>Home</b> or <b>Input</b> to get a reliable "on" macro.</p></div>
+      <p>Power is a toggle: if an automation loses track, "movie night" switches the projector <i>off</i>. Send <b>Netflix</b> (<code>10EF728D</code>) instead: from standby it switches the projector on, and if it's already on it just opens Netflix. (YouTube is in the firmware's wake table too, but didn't wake the unit we tested.) Follow with <b>Home</b> or <b>Input</b> to get a reliable "on" macro.</p></div>
     <div class="card"><h3>Tasmota</h3>
 <pre>IRsend {"Protocol":"NEC","Bits":32,"Data":"0x10EF50AF"}</pre>
       <p style="margin-top:10px">Broadlink, Harmony and most universal-remote apps take the <b>Pronto</b> code.</p></div>
@@ -278,7 +278,7 @@ data:
 
 <section id="how">
   <h2>Where these came from</h2>
-  <p class="sub">No guessing, no universal-remote brute force. The G2 (MediaTek MT5896, SDMC board, Google TV 14) keeps its remote table in a device-tree overlay, <code>/vendor/tvconfig/bsp/dtbo/ir/ir_customize_NEC_G2.dtbo</code>. Its <code>ir_keymap0</code> lists NEC customer code <code>0x08F7</code> and 26 key pairs. The standby chip's wake table says Power, Netflix and YouTube can switch the projector on. Every code was then sent from a phone and watched arriving on the projector's IR receiver. A capture of the real remote's Focus button (scancode <code>0x08F720</code>) matched the table. The projector also accepts MediaTek's generic Android TV remote (address <code>0x88</code>), shown under the second tab.</p>
+  <p class="sub">No guessing, no universal-remote brute force. The G2 (MediaTek MT5896, SDMC board, Google TV 14) keeps its remote table in a device-tree overlay, <code>/vendor/tvconfig/bsp/dtbo/ir/ir_customize_NEC_G2.dtbo</code>. Its <code>ir_keymap0</code> lists NEC customer code <code>0x08F7</code> and 26 key pairs. The standby chip's wake table lists Power, Netflix and YouTube as power-on keys; Power and Netflix wake it in practice. Every code was then sent from a phone and watched arriving on the projector's IR receiver. A capture of the real remote's Focus button (scancode <code>0x08F720</code>) matched the table. The projector also accepts MediaTek's generic Android TV remote (address <code>0x88</code>), shown under the second tab.</p>
   <p class="sub">Another MediaTek TV or projector? <a href="https://github.com/BareTread/wimius-g2-ir-codes#extract-your-own">The extractor script</a> reads the same overlay from your device over ADB.</p>
 </section>
 

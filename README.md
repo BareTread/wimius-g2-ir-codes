@@ -9,7 +9,7 @@ The complete, tested infrared codes for the **WiMiUS G2** projector (MediaTek MT
 | Protocol | NEC (NEC1), 38 kHz |
 | Address | `0x08` (customer code `0x08F7`) |
 | Power | `10EF50AF` (NEC 0x08 / 0x0A) |
-| Wakes from standby | Power, Netflix, YouTube |
+| Wakes from standby | Power, Netflix |
 
 ## Stock remote (address 0x08)
 
@@ -31,8 +31,8 @@ Every code below was sent from a phone and confirmed on the projector's IR recei
 | Settings | Google TV quick-settings panel | 0x08 / 0x61 | `10EF8679` | verified |
 | Live TV | Live TV button (Google TV can reassign it to an app) | 0x08 / 0x70 | `10EF0EF1` | verified |
 | Mute | Mute / unmute (not on the physical remote) | 0x08 / 0x0D | `10EFB04F` | verified |
-| Netflix | Launches Netflix (also wakes from standby) | 0x08 / 0x4E | `10EF728D` | verified |
-| YouTube | Launches YouTube (also wakes from standby) | 0x08 / 0x4D | `10EFB24D` | verified |
+| Netflix | Launches Netflix; also switches the projector on from standby | 0x08 / 0x4E | `10EF728D` | verified |
+| YouTube | Launches YouTube (listed in the wake table, but did not wake the tested unit) | 0x08 / 0x4D | `10EFB24D` | verified |
 | Prime Video | Launches Prime Video | 0x08 / 0x2E | `10EF748B` | verified |
 | Input | Input selector (HDMI) | 0x08 / 0x08 | `10EF10EF` | verified |
 | App 2 | Google TV assignable app button (not on the physical remote) | 0x08 / 0x21 | `10EF847B` | verified |
@@ -85,7 +85,7 @@ The G2's firmware also loads MediaTek's generic Android TV remote table, so a ge
 
 ### Quick examples
 
-**Discrete power on.** Power is a toggle. The standby wake table also lists YouTube (`10EFB24D`) and Netflix (`10EF728D`), so in automations send one of those, then Home (`10EF30CF`) or Input (`10EF10EF`). That switches the projector on if it is in standby and never switches it off. (The wake behaviour comes from the firmware table; only Power has been tested from standby so far.)
+**Discrete power on.** Power is a toggle, so an automation that loses track can switch the projector off. Send Netflix (`10EF728D`) instead, then Home (`10EF30CF`) or Input (`10EF10EF`): from standby Netflix switches it on (tested), and if the projector is already on it only opens Netflix. YouTube is in the firmware wake table too but did not wake the tested unit.
 
 Home Assistant + Broadlink: use the `broadlink_b64` column of the CSV, as `command: "b64:..."` in `remote.send_command`. It is generated with the same encoder python-broadlink uses, but has not been tried on a Broadlink unit yet.
 
@@ -103,7 +103,7 @@ LIRC: `irsend SEND_ONCE WiMiUS_G2 POWER`
 
 ## Where the codes came from
 
-The G2 keeps its remote table in a device-tree overlay, `/vendor/tvconfig/bsp/dtbo/ir/ir_customize_NEC_G2.dtbo`. Its `ir_keymap0` node holds NEC customer code `0x08F7` and 26 `(linux keycode, command)` pairs. The standby controller's wake table (`wakeup_customize0.dtbo`) lists Power (`0x0A`), YouTube (`0x4D`) and Netflix (`0x4E`) as power-on keys.
+The G2 keeps its remote table in a device-tree overlay, `/vendor/tvconfig/bsp/dtbo/ir/ir_customize_NEC_G2.dtbo`. Its `ir_keymap0` node holds NEC customer code `0x08F7` and 26 `(linux keycode, command)` pairs. The standby controller's wake table (`wakeup_customize0.dtbo`) lists Power (`0x0A`), YouTube (`0x4D`) and Netflix (`0x4E`) as power-on keys. In testing, Power and Netflix wake the projector; YouTube does not.
 
 Each code was then sent from a phone's IR blaster while `getevent` watched the projector's IR receiver (`MTK Smart TV IR Receiver`). Every one arrived as the expected key, and what it did on screen was noted. A press of the real remote's Focus button arrived as scancode `0x08F720`, matching the table.
 
