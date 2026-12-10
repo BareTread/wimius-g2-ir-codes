@@ -264,16 +264,16 @@
   ],
   "irplus_style": {
    "Power": {
-    "label": "&#61457;",
+    "label": "Power",
     "bg": "FFC62828",
-    "size": "22.0"
+    "size": "18.0"
    },
    "Focus": {
-    "label": "&#61531; Focus",
+    "label": "Focus",
     "bg": "FF37474F"
    },
    "YouTube": {
-    "label": "&#61802; YouTube",
+    "label": "YouTube",
     "bg": "FFFFFFFF",
     "fg": "FFE53935"
    },
@@ -289,39 +289,43 @@
     "fg": "FF1A98FF"
    },
    "Vol+": {
-    "label": "&#61480; +",
+    "label": "Vol +",
     "bg": "FF37474F"
    },
    "Vol-": {
-    "label": "&#61479; &#8211;",
+    "label": "Vol &#8722;",
     "bg": "FF37474F"
    },
    "Mute": {
-    "label": "&#61478; Mute",
+    "label": "Mute",
     "bg": "FF37474F"
    },
    "Input": {
-    "label": "&#61584; Input"
+    "label": "Input"
    },
    "Settings": {
-    "label": "&#61459;",
-    "size": "20.0"
+    "label": "Settings",
+    "size": "16.0"
    },
    "Up": {
-    "label": "&#61559;",
-    "bg": "FF1F2328"
+    "label": "&#9650;",
+    "bg": "FF1F2328",
+    "size": "18.0"
    },
    "Down": {
-    "label": "&#61560;",
-    "bg": "FF1F2328"
+    "label": "&#9660;",
+    "bg": "FF1F2328",
+    "size": "18.0"
    },
    "Left": {
-    "label": "&#61523;",
-    "bg": "FF1F2328"
+    "label": "&#9664;",
+    "bg": "FF1F2328",
+    "size": "18.0"
    },
    "Right": {
-    "label": "&#61524;",
-    "bg": "FF1F2328"
+    "label": "&#9654;",
+    "bg": "FF1F2328",
+    "size": "18.0"
    },
    "OK": {
     "label": "OK",
@@ -329,10 +333,10 @@
     "size": "18.0"
    },
    "Back": {
-    "label": "&#61536;"
+    "label": "Back"
    },
    "Home": {
-    "label": "&#61461;"
+    "label": "Home"
    },
    "Live TV": {
     "label": "Live TV",

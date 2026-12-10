@@ -2,31 +2,31 @@
 <irplus>
   <device manufacturer="WiMiUS" model="G2" columns="12" format="WINLIRC_NEC1" bits="16" pre-bits="16">
     <!-- Power | Focus -->
-    <button label="&#61457;" alt="Power" span="6" labelSize="22.0" labelColor="FFFFFFFF" backgroundColor="FFC62828">0x10EF 0x50AF</button>
-    <button label="&#61531; Focus" alt="Focus" span="6" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF37474F">0x10EF 0x04FB</button>
+    <button label="Power" alt="Power" span="6" labelSize="18.0" labelColor="FFFFFFFF" backgroundColor="FFC62828">0x10EF 0x50AF</button>
+    <button label="Focus" alt="Focus" span="6" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF37474F">0x10EF 0x04FB</button>
     <!-- YouTube | Vol+ -->
-    <button label="&#61802; YouTube" alt="YouTube" span="8" labelSize="16.0" labelColor="FFE53935" backgroundColor="FFFFFFFF">0x10EF 0xB24D</button>
-    <button label="&#61480; +" alt="Vol+" span="4" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF37474F">0x10EF 0x1AE5</button>
+    <button label="YouTube" alt="YouTube" span="8" labelSize="16.0" labelColor="FFE53935" backgroundColor="FFFFFFFF">0x10EF 0xB24D</button>
+    <button label="Vol +" alt="Vol+" span="4" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF37474F">0x10EF 0x1AE5</button>
     <!-- Netflix | Mute -->
     <button label="NETFLIX" alt="Netflix" span="8" labelSize="18.0" labelColor="FFE50914" backgroundColor="FFFFFFFF">0x10EF 0x728D</button>
-    <button label="&#61478; Mute" alt="Mute" span="4" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF37474F">0x10EF 0xB04F</button>
+    <button label="Mute" alt="Mute" span="4" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF37474F">0x10EF 0xB04F</button>
     <!-- Prime Video | Vol- -->
     <button label="prime video" alt="Prime Video" span="8" labelSize="16.0" labelColor="FF1A98FF" backgroundColor="FFFFFFFF">0x10EF 0x748B</button>
-    <button label="&#61479; &#8211;" alt="Vol-" span="4" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF37474F">0x10EF 0xBA45</button>
+    <button label="Vol &#8722;" alt="Vol-" span="4" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF37474F">0x10EF 0xBA45</button>
     <!-- Input | Settings -->
-    <button label="&#61584; Input" alt="Input" span="6" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF2B2F36">0x10EF 0x10EF</button>
-    <button label="&#61459;" alt="Settings" span="6" labelSize="20.0" labelColor="FFFFFFFF" backgroundColor="FF2B2F36">0x10EF 0x8679</button>
+    <button label="Input" alt="Input" span="6" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF2B2F36">0x10EF 0x10EF</button>
+    <button label="Settings" alt="Settings" span="6" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF2B2F36">0x10EF 0x8679</button>
     <!-- Up -->
-    <button label="&#61559;" alt="Up" span="12" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF1F2328">0x10EF 0x00FF</button>
+    <button label="&#9650;" alt="Up" span="12" labelSize="18.0" labelColor="FFFFFFFF" backgroundColor="FF1F2328">0x10EF 0x00FF</button>
     <!-- Left | OK | Right -->
-    <button label="&#61523;" alt="Left" span="4" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF1F2328">0x10EF 0xC03F</button>
+    <button label="&#9664;" alt="Left" span="4" labelSize="18.0" labelColor="FFFFFFFF" backgroundColor="FF1F2328">0x10EF 0xC03F</button>
     <button label="OK" alt="OK" span="4" labelSize="18.0" labelColor="FFFFFFFF" backgroundColor="FF546E7A">0x10EF 0xF807</button>
-    <button label="&#61524;" alt="Right" span="4" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF1F2328">0x10EF 0x40BF</button>
+    <button label="&#9654;" alt="Right" span="4" labelSize="18.0" labelColor="FFFFFFFF" backgroundColor="FF1F2328">0x10EF 0x40BF</button>
     <!-- Down -->
-    <button label="&#61560;" alt="Down" span="12" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF1F2328">0x10EF 0x807F</button>
+    <button label="&#9660;" alt="Down" span="12" labelSize="18.0" labelColor="FFFFFFFF" backgroundColor="FF1F2328">0x10EF 0x807F</button>
     <!-- Back | Home -->
-    <button label="&#61536;" alt="Back" span="6" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF2B2F36">0x10EF 0x38C7</button>
-    <button label="&#61461;" alt="Home" span="6" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF2B2F36">0x10EF 0x30CF</button>
+    <button label="Back" alt="Back" span="6" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF2B2F36">0x10EF 0x38C7</button>
+    <button label="Home" alt="Home" span="6" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF2B2F36">0x10EF 0x30CF</button>
     <!-- Live TV -->
     <button label="Live TV" alt="Live TV" span="12" labelSize="18.0" labelColor="FF1F2328" backgroundColor="FFDDE7F0">0x10EF 0x0EF1</button>
     <!-- Projector | Focus 2 | Pair remote -->
