@@ -75,7 +75,7 @@ The G2's firmware also loads MediaTek's generic Android TV remote table, so a ge
 
 | File | For |
 |---|---|
-| [`codes/wimius-g2.csv`](codes/wimius-g2.csv) | Every key in every format: 32-bit hex, NEC, LIRC, Flipper, ESPHome, Pronto, Linux keycode |
+| [`codes/wimius-g2.csv`](codes/wimius-g2.csv) | Every key in every format: 32-bit hex, NEC, LIRC, Flipper, ESPHome, Pronto, Broadlink base64, Linux keycode |
 | [`codes/flipper/WiMiUS_G2.ir`](codes/flipper/WiMiUS_G2.ir) | Flipper Zero (`SD/infrared/`) |
 | [`codes/irplus/WiMiUS_G2.irplus`](codes/irplus/WiMiUS_G2.irplus) | irplus (Android), laid out like the real remote |
 | [`codes/lirc/WiMiUS_G2.lircd.conf`](codes/lirc/WiMiUS_G2.lircd.conf) | LIRC |
@@ -84,6 +84,10 @@ The G2's firmware also loads MediaTek's generic Android TV remote table, so a ge
 | `codes/*mediatek*`, `*_AndroidTV*`, `136,-1.csv` | The generic MediaTek remote, same formats |
 
 ### Quick examples
+
+**Discrete power on.** Power is a toggle. The standby wake table also lists YouTube (`10EFB24D`) and Netflix (`10EF728D`), so in automations send one of those, then Home (`10EF30CF`) or Input (`10EF10EF`). That switches the projector on if it is in standby and never switches it off. (The wake behaviour comes from the firmware table; only Power has been tested from standby so far.)
+
+Home Assistant + Broadlink: use the `broadlink_b64` column of the CSV, as `command: "b64:..."` in `remote.send_command`. It is generated with the same encoder python-broadlink uses, but has not been tried on a Broadlink unit yet.
 
 ESPHome / Home Assistant:
 

@@ -231,6 +231,15 @@ footer{padding:30px 0 60px;color:var(--faint);font-size:13px;border-top:1px soli
       - remote_transmitter.transmit_nec:
           address: 0xF708
           command: 0xF50A</pre></div>
+    <div class="card"><h3>Broadlink (RM4 / RM mini)</h3>
+<pre>service: remote.send_command
+target:
+  entity_id: remote.your_broadlink
+data:
+  command: "b64:JgBIAAABEokRERER…"</pre>
+      <p style="margin-top:10px">Copy the full <b>Broadlink</b> code for any button above. Generated with the same encoder python-broadlink uses, but not yet tried on a Broadlink unit.</p></div>
+    <div class="card"><h3>Power on, not toggle</h3>
+      <p>Power is a toggle: if an automation loses track, "movie night" switches the projector <i>off</i>. The firmware's standby wake table also lists <b>YouTube</b> (<code>10EFB24D</code>) and <b>Netflix</b> (<code>10EF728D</code>), so sending one of those should switch it on from standby. If it's already on, it just opens the app. Follow with <b>Home</b> or <b>Input</b> to get a reliable "on" macro.</p></div>
     <div class="card"><h3>Tasmota</h3>
 <pre>IRsend {"Protocol":"NEC","Bits":32,"Data":"0x10EF50AF"}</pre>
       <p style="margin-top:10px">Broadlink, Harmony and most universal-remote apps take the <b>Pronto</b> code.</p></div>
@@ -293,6 +302,7 @@ function fmts(k) {
     ["Flipper Zero (NEC)", k.flipper],
     ["ESPHome transmit_nec", k.esphome],
     ["Tasmota", `IRsend {"Protocol":"NEC","Bits":32,"Data":"0x${k.hex32_msb}"}`],
+    ["Broadlink (Home Assistant, b64)", "b64:" + k.broadlink_b64, true],
     ["Pronto hex", k.pronto, true],
     ["Linux keycode", k.linux_keycode],
   ];

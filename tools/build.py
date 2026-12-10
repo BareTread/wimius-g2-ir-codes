@@ -4,7 +4,7 @@
 Usage (from the repo root): python3 tools/build.py
 Everything under codes/ is generated: edit the data files, never the outputs.
 """
-import csv, io, json, os, re
+import base64, csv, io, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "codes")
@@ -42,6 +42,28 @@ class Code:
     @property
     def esphome(self):  # ESPHome remote_transmitter.transmit_nec
         return f"address: 0x{self.bytes[1]:02X}{self.bytes[0]:02X}, command: 0x{self.bytes[3]:02X}{self.bytes[2]:02X}"
+
+    def pulses(self):
+        """One NEC frame as mark/space durations in microseconds, padded to the 108 ms frame period."""
+        p = [9000, 4500]
+        for b in self.bytes:
+            for i in range(8):
+                p += [560, 1690 if b >> i & 1 else 560]
+        p.append(560)
+        p.append(108000 - sum(p))
+        return p
+
+    def broadlink(self):
+        """Broadlink IR packet (as python-broadlink's pulses_to_data builds it), base64 for Home Assistant."""
+        out = bytearray([0x26, 0, 0, 0])
+        for us in self.pulses():
+            div, mod = divmod(int(us // 32.84), 256)
+            if div:
+                out += bytes([0, div])
+            out.append(mod)
+        n = len(out) - 4
+        out[2], out[3] = n & 0xFF, n >> 8
+        return base64.b64encode(bytes(out)).decode()
 
     def pronto(self):
         unit = 0x6D * 0.241246  # carrier word 0x006D = 38.0 kHz
@@ -109,12 +131,12 @@ def build():
         buf = io.StringIO()
         w = csv.writer(buf, lineterminator="\n")
         w.writerow(["button", "function", "status", "nec_address", "nec_command", "hex32_msb",
-                    "lirc_winlirc_nec1", "flipper_address", "flipper_command", "esphome", "linux_keycode", "pronto"])
+                    "lirc_winlirc_nec1", "flipper_address", "flipper_command", "esphome", "linux_keycode", "pronto", "broadlink_b64"])
         for k in r["keys"]:
             c = k["code"]
             w.writerow([k["name"], k["function"], k["status"], f"0x{c.addr:02X}", f"0x{c.cmd:02X}", c.msb32,
                         c.winlirc, f"{c.addr:02X} 00 00 00", f"{c.cmd:02X} 00 00 00", c.esphome,
-                        f"{k['linux']} {k['linux_name']}", c.pronto()])
+                        f"{k['linux']} {k['linux_name']}", c.pronto(), c.broadlink()])
         write(f"{slug}.csv", buf.getvalue())
 
         # Flipper Zero
@@ -154,7 +176,7 @@ def build():
                   "nec_address": f"0x{k['code'].addr:02X}", "nec_command": f"0x{k['code'].cmd:02X}",
                   "hex32_msb": k["code"].msb32, "winlirc_nec1": k["code"].winlirc,
                   "flipper": f"address: {k['code'].addr:02X} 00 00 00 / command: {k['code'].cmd:02X} 00 00 00",
-                  "esphome": k["code"].esphome, "pronto": k["code"].pronto(),
+                  "esphome": k["code"].esphome, "pronto": k["code"].pronto(), "broadlink_b64": k["code"].broadlink(),
                   "linux_keycode": f"{k['linux']} {k['linux_name']}"} for k in r["keys"]]}
         for r in remotes]
     write("all-codes.json", json.dumps(data, indent=1) + "\n")
