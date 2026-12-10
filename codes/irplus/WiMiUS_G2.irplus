@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <irplus>
-  <device manufacturer="WiMiUS" model="G2" columns="12" format="WINLIRC_NEC1">
+  <device manufacturer="WiMiUS" model="G2" columns="12" format="WINLIRC_NEC1" bits="16" pre-bits="16">
     <!-- Power | Focus -->
     <button label="&#61457;" alt="Power" span="6" labelSize="22.0" labelColor="FFFFFFFF" backgroundColor="FFC62828">0x10EF 0x50AF</button>
     <button label="&#61531; Focus" alt="Focus" span="6" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF37474F">0x10EF 0x04FB</button>

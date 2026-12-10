@@ -203,7 +203,7 @@ def irplus(r):
     cols = r.get("irplus_columns", 12)
     style = r.get("irplus_style", {})
     out = ['<?xml version="1.0" encoding="utf-8"?>', "<irplus>",
-           f'  <device manufacturer="WiMiUS" model="{xml(r["irplus_model"])}" columns="{cols}" format="WINLIRC_NEC1">']
+           f'  <device manufacturer="WiMiUS" model="{xml(r["irplus_model"])}" columns="{cols}" format="WINLIRC_NEC1" bits="16" pre-bits="16">']
     used = set()
 
     def button(k, span):

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <irplus>
-  <device manufacturer="WiMiUS" model="G2 (generic MediaTek remote)" columns="12" format="WINLIRC_NEC1">
+  <device manufacturer="WiMiUS" model="G2 (generic MediaTek remote)" columns="12" format="WINLIRC_NEC1" bits="16" pre-bits="16">
     <!-- not on the physical remote -->
     <button label="Power" alt="Power" span="4" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF2B2F36">0x11EE 0x847B</button>
     <button label="Settings" alt="Settings" span="4" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF2B2F36">0x11EE 0xF00F</button>
