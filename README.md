@@ -2,6 +2,8 @@
 
 The complete, tested infrared codes for the **WiMiUS G2** projector (MediaTek MT5896, Google TV 14), in every common format. Use a phone's IR blaster, Flipper Zero, Home Assistant / ESPHome, Tasmota, Broadlink (Pronto), LIRC or irplus to drive the projector when the remote is lost, flat or out of reach.
 
+<img src="images/remote.jpg" align="right" width="200" alt="The WiMiUS G2 remote: Power, Focus, YouTube, Netflix, Prime Video, volume rocker, mic, Settings, D-pad, Back, Home, Live TV">
+
 **Interactive remote:** https://baretread.github.io/wimius-g2-ir-codes/
 
 | | |

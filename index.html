@@ -342,8 +342,9 @@ data:
 </section>
 
 <section id="how">
+  <img src="images/remote.jpg" alt="Photo of the WiMiUS G2 stock remote" loading="lazy" style="float:right;width:min(170px,38%);margin:0 0 16px 24px;border-radius:14px;border:1px solid var(--line)">
   <h2>Where these came from</h2>
-  <p class="sub">No guessing, no universal-remote brute force. The G2 (MediaTek MT5896, SDMC board, Google TV 14) keeps its remote table in a device-tree overlay, <code>/vendor/tvconfig/bsp/dtbo/ir/ir_customize_NEC_G2.dtbo</code>. Its <code>ir_keymap0</code> lists NEC customer code <code>0x08F7</code> and 26 key pairs. The standby chip's wake table lists Power, Netflix and YouTube as power-on keys; Power and Netflix wake it in practice. Every code was then sent from a phone and watched arriving on the projector's IR receiver. A capture of the real remote's Focus button (scancode <code>0x08F720</code>) matched the table. The projector also accepts MediaTek's generic Android TV remote (address <code>0x88</code>), shown under the second tab.</p>
+  <p class="sub">No guessing, no universal-remote brute force. The G2 (MediaTek MT5896, SDMC board, Google TV 14) keeps its remote table in a device-tree overlay, <code>/vendor/tvconfig/bsp/dtbo/ir/ir_customize_NEC_G2.dtbo</code>. Its <code>ir_keymap0</code> lists NEC customer code <code>0x08F7</code> and 26 key pairs. The standby chip's wake table lists Power, Netflix and YouTube as power-on keys; Power and Netflix wake it in practice. Every code was then sent from a phone and watched arriving on the projector's IR receiver. A capture of the real remote's Focus button (scancode <code>0x08F720</code>) matched the table. The photo shows the stock remote these codes belong to. The projector also accepts MediaTek's generic Android TV remote (address <code>0x88</code>), shown under the second tab.</p>
   <p class="sub">Another MediaTek TV or projector? <a href="https://github.com/BareTread/wimius-g2-ir-codes#extract-your-own">The extractor script</a> reads the same overlay from your device over ADB.</p>
 </section>
 
