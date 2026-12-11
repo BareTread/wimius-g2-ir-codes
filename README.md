@@ -15,7 +15,7 @@ The complete, tested infrared codes for the **WiMiUS G2** projector (MediaTek MT
 
 ## Stock remote (address 0x08)
 
-Every code below was sent from a phone and confirmed on the projector's IR receiver. "Not on the physical remote" keys are in the firmware table and work, even though the remote has no button for them.
+Every code below was sent from a phone and confirmed on the projector's IR receiver. Every button on the stock remote was also captured from the remote itself and matches. "Not on the physical remote" keys are in the firmware table and work, even though the remote has no button for them.
 
 <!-- STOCK START -->
 | Button | What it does | NEC | 32-bit hex (phone apps) | Status |
@@ -36,17 +36,17 @@ Every code below was sent from a phone and confirmed on the projector's IR recei
 | Netflix | Launches Netflix; also switches the projector on from standby | 0x08 / 0x4E | `10EF728D` | verified |
 | YouTube | Launches YouTube (listed in the wake table, but did not wake the tested unit) | 0x08 / 0x4D | `10EFB24D` | verified |
 | Prime Video | Launches Prime Video | 0x08 / 0x2E | `10EF748B` | verified |
-| Input | Input selector (HDMI) | 0x08 / 0x08 | `10EF10EF` | verified |
+| Input | Input selector (HDMI) (not on the physical remote) | 0x08 / 0x08 | `10EF10EF` | verified |
 | App 2 | Google TV assignable app button (not on the physical remote) | 0x08 / 0x21 | `10EF847B` | verified |
 | Focus 2 | Autofocus, second code (not on the physical remote) | 0x08 / 0x06 | `10EF609F` | verified |
 | Profiles | Google TV profile switcher (not on the physical remote) | 0x08 / 0x59 | `10EF9A65` | verified |
 | App 3 | Google TV assignable app button (not on the physical remote; opens the app picker when unassigned) | 0x08 / 0x1E | `10EF7887` | verified |
-| Pair remote | Opens Bluetooth remote pairing (not on the physical remote) | 0x08 / 0x74 | `10EF2ED1` | verified |
-| Focus | Autofocus (top-right button on the remote; captured from the real remote as scancode 0x08F720) | 0x08 / 0x20 | `10EF04FB` | verified |
+| Pair remote | Mic button: over IR it opens Bluetooth remote pairing | 0x08 / 0x74 | `10EF2ED1` | verified |
+| Focus | Autofocus (top-right button on the remote) | 0x08 / 0x20 | `10EF04FB` | verified |
 | Projector | Projector settings menu: focus, keystone, picture (not on the physical remote) | 0x08 / 0x38 | `10EF1CE3` | verified |
 <!-- STOCK END -->
 
-The remote's **mic** button is Bluetooth only and has no IR code. Two more codes in the firmware table, `0x44` (`10EF42BD`) and `0x57` (`10EFC23D`), are received but do nothing visible. They are listed in the CSV but left out of the Flipper, irdb and irplus files.
+Over IR, the remote's **mic** button sends Pair remote (`0x74`), which opens Bluetooth remote pairing. Two more codes in the firmware table, `0x44` (`10EF42BD`) and `0x57` (`10EFC23D`), are received but do nothing visible. They are listed in the CSV but left out of the Flipper, irdb and irplus files.
 
 **Which column do I need?** Most Android IR apps ("manual code", NEC, MSB) want the 8-digit **32-bit hex**. Flipper Zero wants address `08` and the NEC command byte. The full CSV also has LIRC, Pronto, ESPHome and the Linux keycode for every key.
 
@@ -107,7 +107,7 @@ LIRC: `irsend SEND_ONCE WiMiUS_G2 POWER`
 
 The G2 keeps its remote table in a device-tree overlay, `/vendor/tvconfig/bsp/dtbo/ir/ir_customize_NEC_G2.dtbo`. Its `ir_keymap0` node holds NEC customer code `0x08F7` and 26 `(linux keycode, command)` pairs. The standby controller's wake table (`wakeup_customize0.dtbo`) lists Power (`0x0A`), YouTube (`0x4D`) and Netflix (`0x4E`) as power-on keys. In testing, Power and Netflix wake the projector; YouTube does not.
 
-Each code was then sent from a phone's IR blaster while `getevent` watched the projector's IR receiver (`MTK Smart TV IR Receiver`). Every one arrived as the expected key, and what it did on screen was noted. A press of the real remote's Focus button arrived as scancode `0x08F720`, matching the table.
+Each code was then sent from a phone's IR blaster while `getevent` watched the projector's IR receiver (`MTK Smart TV IR Receiver`). Every one arrived as the expected key, and what it did on screen was noted. Then every button of the real remote was pressed while `getevent` watched the same receiver. All 17 arrived as address `0x08F7` with the command in the table, including the mic, which sends Pair remote (`0x74`).
 
 ### Extract your own
 

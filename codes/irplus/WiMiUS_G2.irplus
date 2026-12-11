@@ -13,8 +13,8 @@
     <!-- Prime Video | Vol- -->
     <button label="prime video" alt="Prime Video" span="8" labelSize="16.0" labelColor="FF1A98FF" backgroundColor="FFFFFFFF">0x10EF 0x748B</button>
     <button label="Vol &#8722;" alt="Vol-" span="4" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF37474F">0x10EF 0xBA45</button>
-    <!-- Input | Settings -->
-    <button label="Input" alt="Input" span="6" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF2B2F36">0x10EF 0x10EF</button>
+    <!-- Pair remote | Settings -->
+    <button label="Mic / Pair" alt="Pair remote" span="6" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF2B2F36">0x10EF 0x2ED1</button>
     <button label="Settings" alt="Settings" span="6" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF2B2F36">0x10EF 0x8679</button>
     <!-- Up -->
     <button label="&#9650;" alt="Up" span="12" labelSize="18.0" labelColor="FFFFFFFF" backgroundColor="FF1F2328">0x10EF 0x00FF</button>
@@ -29,10 +29,10 @@
     <button label="Home" alt="Home" span="6" labelSize="16.0" labelColor="FFFFFFFF" backgroundColor="FF2B2F36">0x10EF 0x30CF</button>
     <!-- Live TV -->
     <button label="Live TV" alt="Live TV" span="12" labelSize="18.0" labelColor="FF1F2328" backgroundColor="FFDDE7F0">0x10EF 0x0EF1</button>
-    <!-- Projector | Focus 2 | Pair remote -->
+    <!-- Projector | Focus 2 | Input -->
     <button label="Projector" alt="Projector" span="4" labelSize="13.0" labelColor="FFFFFFFF" backgroundColor="FF263238">0x10EF 0x1CE3</button>
     <button label="Focus 2" alt="Focus 2" span="4" labelSize="13.0" labelColor="FFFFFFFF" backgroundColor="FF263238">0x10EF 0x609F</button>
-    <button label="Pair remote" alt="Pair remote" span="4" labelSize="13.0" labelColor="FFFFFFFF" backgroundColor="FF263238">0x10EF 0x2ED1</button>
+    <button label="Input" alt="Input" span="4" labelSize="13.0" labelColor="FFFFFFFF" backgroundColor="FF263238">0x10EF 0x10EF</button>
     <!-- Profiles | App 2 | App 3 -->
     <button label="Profiles" alt="Profiles" span="4" labelSize="13.0" labelColor="FFFFFFFF" backgroundColor="FF263238">0x10EF 0x9A65</button>
     <button label="App 2" alt="App 2" span="4" labelSize="13.0" labelColor="FFFFFFFF" backgroundColor="FF263238">0x10EF 0x847B</button>

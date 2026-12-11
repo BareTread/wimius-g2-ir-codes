@@ -173,7 +173,7 @@ footer{padding:30px 0 60px;color:var(--faint);font-size:13px;border-top:1px soli
         </div>
       </div>
       <div class="r-row mid">
-        <button class="k round bt" data-key="__mic" aria-label="Microphone (Bluetooth only, no IR code)"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+        <button class="k round" data-key="Pair remote" aria-label="Mic (sends Pair remote over IR)"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
         <button class="k round" data-key="Settings" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
       </div>
       <div class="dpad">
@@ -189,7 +189,7 @@ footer{padding:30px 0 60px;color:var(--faint);font-size:13px;border-top:1px soli
       </div>
       <button class="k live" data-key="Live TV" aria-label="Live TV">Live TV</button>
     </div>
-    <div class="hint">The mic button is Bluetooth only and has no IR code.</div>
+    <div class="hint">Over IR, the mic button sends Pair remote, which opens Bluetooth remote pairing.</div>
     <div class="extras">
       <h3>Not on the remote, but the G2 obeys them</h3>
       <div class="chips" id="hidden"></div>
@@ -279,7 +279,7 @@ data:
 <section id="how">
   <img src="images/remote.jpg" alt="Photo of the WiMiUS G2 stock remote" loading="lazy" style="float:right;width:min(170px,38%);margin:0 0 16px 24px;border-radius:14px;border:1px solid var(--line)">
   <h2>Where these came from</h2>
-  <p class="sub">No guessing, no universal-remote brute force. The G2 (MediaTek MT5896, SDMC board, Google TV 14) keeps its remote table in a device-tree overlay, <code>/vendor/tvconfig/bsp/dtbo/ir/ir_customize_NEC_G2.dtbo</code>. Its <code>ir_keymap0</code> lists NEC customer code <code>0x08F7</code> and 26 key pairs. The standby chip's wake table lists Power, Netflix and YouTube as power-on keys; Power and Netflix wake it in practice. Every code was then sent from a phone and watched arriving on the projector's IR receiver. A capture of the real remote's Focus button (scancode <code>0x08F720</code>) matched the table. The photo shows the stock remote these codes belong to. The projector also accepts MediaTek's generic Android TV remote (address <code>0x88</code>), shown under the second tab.</p>
+  <p class="sub">No guessing, no universal-remote brute force. The G2 (MediaTek MT5896, SDMC board, Google TV 14) keeps its remote table in a device-tree overlay, <code>/vendor/tvconfig/bsp/dtbo/ir/ir_customize_NEC_G2.dtbo</code>. Its <code>ir_keymap0</code> lists NEC customer code <code>0x08F7</code> and 26 key pairs. The standby chip's wake table lists Power, Netflix and YouTube as power-on keys; Power and Netflix wake it in practice. Every code was then sent from a phone and watched arriving on the projector's IR receiver. Every button of the real remote was then pressed while the receiver was watched: all 17 arrived with address <code>0x08F7</code> and the command in the table. The photo shows the stock remote these codes belong to. The projector also accepts MediaTek's generic Android TV remote (address <code>0x88</code>), shown under the second tab.</p>
   <p class="sub">Another MediaTek TV or projector? <a href="https://github.com/BareTread/wimius-g2-ir-codes#extract-your-own">The extractor script</a> reads the same overlay from your device over ADB.</p>
 </section>
 
@@ -354,7 +354,6 @@ document.addEventListener("click", e => {
       setTimeout(() => { t.textContent = "copy"; t.classList.remove("done"); }, 1200);
     });
   } else if (t.dataset.key) {
-    if (t.dataset.key === "__mic") { toast("Mic is Bluetooth only: no IR code"); return; }
     show("wimius-g2", t.dataset.key, true);
   } else if (t.dataset.name) {
     show(t.dataset.set, t.dataset.name, true);

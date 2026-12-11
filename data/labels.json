@@ -81,7 +81,7 @@
    "0x3F": {
     "name": "Input",
     "flipper": "Source",
-    "function": "Input selector (HDMI)",
+    "function": "Input selector (HDMI) (not on the physical remote)",
     "status": "verified"
    },
    "0x179": {
@@ -126,12 +126,12 @@
    "0x58": {
     "name": "Pair remote",
     "flipper": "Pair_remote",
-    "function": "Opens Bluetooth remote pairing (not on the physical remote)",
+    "function": "Mic button: over IR it opens Bluetooth remote pairing",
     "status": "verified"
    },
    "0xB7": {
     "name": "Focus",
-    "function": "Autofocus (top-right button on the remote; captured from the real remote as scancode 0x08F720)",
+    "function": "Autofocus (top-right button on the remote)",
     "status": "verified"
    },
    "0xB8": {
@@ -183,7 +183,7 @@
    ],
    [
     [
-     "Input",
+     "Pair remote",
      6
     ],
     [
@@ -243,7 +243,7 @@
      4
     ],
     [
-     "Pair remote",
+     "Input",
      4
     ]
    ],
@@ -301,7 +301,9 @@
     "bg": "FF37474F"
    },
    "Input": {
-    "label": "Input"
+    "label": "Input",
+    "size": "13.0",
+    "bg": "FF263238"
    },
    "Settings": {
     "label": "Settings",
@@ -355,9 +357,7 @@
     "bg": "FF263238"
    },
    "Pair remote": {
-    "label": "Pair remote",
-    "size": "13.0",
-    "bg": "FF263238"
+    "label": "Mic / Pair"
    },
    "Profiles": {
     "label": "Profiles",

@@ -231,7 +231,7 @@
    },
    {
     "button": "Input",
-    "function": "Input selector (HDMI)",
+    "function": "Input selector (HDMI) (not on the physical remote)",
     "status": "verified",
     "nec_address": "0x08",
     "nec_command": "0x08",
@@ -329,7 +329,7 @@
    },
    {
     "button": "Pair remote",
-    "function": "Opens Bluetooth remote pairing (not on the physical remote)",
+    "function": "Mic button: over IR it opens Bluetooth remote pairing",
     "status": "verified",
     "nec_address": "0x08",
     "nec_command": "0x74",
@@ -343,7 +343,7 @@
    },
    {
     "button": "Focus",
-    "function": "Autofocus (top-right button on the remote; captured from the real remote as scancode 0x08F720)",
+    "function": "Autofocus (top-right button on the remote)",
     "status": "verified",
     "nec_address": "0x08",
     "nec_command": "0x20",
