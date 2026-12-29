@@ -127,4 +127,4 @@ Found a key that behaves differently on your unit, or a format that doesn't work
 
 ## License
 
-CC0 1.0: public domain, use it anywhere. Not affiliated with WiMiUS.
+The IR codes and material already released under [CC0 1.0](LICENSE-CC0) remain free to use. New original work by BareTread is covered by [MIT + No Capture 1.1 with a permanent Anthropic exclusion](LICENSE). Not affiliated with WiMiUS.
